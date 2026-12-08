@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="fig-askai-v2" viewBox="0 0 3516 1399" width="3516" height="1399" role="img" aria-labelledby="fig-askai-v2-t fig-askai-v2-d">
   <title id="fig-askai-v2-t">The second proposed Ask AI setup flow</title>
   <desc id="fig-askai-v2-d">A revised branching flow from the Ask AI tab. Existing prompts and configurations open a view and edit screen with four separate edit paths. The empty state splits into creating a prompt, then optionally attaching it to a new or existing configuration, or creating a configuration, then choosing a template or a new prompt.</desc>
-  <style>#fig-askai-v2 text { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }</style>
+  <style>#fig-askai-v2 text { font-family: "Onest", "Helvetica Neue", Arial, sans-serif; }</style>
   <defs><marker id="fig-askai-v2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#616161"/></marker></defs>
   <rect width="3516" height="1399" fill="#F7F7F5"/>
   <path d="M246,784 H279" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v2-a)"/>

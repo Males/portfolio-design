@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="fig-rev-versions" viewBox="0 0 1600 760" width="1600" height="760" role="img" aria-labelledby="fig-rev-versions-t fig-rev-versions-d">
   <title id="fig-rev-versions-t">Three versions of the review comment</title>
   <desc id="fig-rev-versions-d">Three review comments side by side. The first is a formal design review scoring five UX promises. The second is the same review with a name, the design goblin, and a playful voice. The third is the team&#x27;s AI code review bot after the merge, with no name or voice, where the finding still ends with the design rule it came from.</desc>
-  <style>#fig-rev-versions text { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; } #fig-rev-versions .mono { font-family: "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace; }</style>
+  <style>#fig-rev-versions text { font-family: "Onest", "Helvetica Neue", Arial, sans-serif; } #fig-rev-versions .mono { font-family: "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace; }</style>
   <rect width="1600" height="760" fill="#F7F7F5"/>
   <text x="40" y="44" font-size="15" font-weight="600" fill="#525252" text-anchor="start">Version 1</text>
   <text x="40" y="76" font-size="22" font-weight="600" fill="#181818" text-anchor="start">My reviewer</text>
