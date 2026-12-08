@@ -14,7 +14,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css?v=2" />
 </head>
 <body>
@@ -24,16 +24,16 @@
   </nav>
 
   <header class="cs-header">
-    <p class="cs-eyebrow"><a href="https://www.algolia.com" target="_blank" rel="noopener">Algolia</a> · 2025 · Design lead · Ask AI inside <a href="https://docsearch.algolia.com" target="_blank" rel="noopener">DocSearch</a></p>
-    <h1 class="cs-title">AI documentation search.</h1>
+    <p class="cs-eyebrow"><a href="https://www.algolia.com" target="_blank" rel="noopener">Algolia</a> <span class="sep">·</span> 2025 <span class="sep">·</span> Design lead <span class="sep">·</span> Ask AI inside <a href="https://docsearch.algolia.com" target="_blank" rel="noopener">DocSearch</a></p>
+    <h1 class="cs-title">AI documentation search<span class="stop">.</span></h1>
     <section class="cs-tldr" aria-label="Summary">
-  <h2 class="cs-tldr-label">Too long, didn’t read.</h2>
+  <h2 class="cs-tldr-label">Too long, didn’t read<span class="stop">.</span></h2>
   <p class="cs-tldr-item"><strong>Ask AI is the assistant inside DocSearch, Algolia's search for documentation sites.</strong> It answers a reader's question from the docs instead of listing pages. The teams who run those docs set it up.</p>
   <p class="cs-tldr-item"><strong>The fast path was a thin setup split between code and the dashboard. I argued for a guided one inside the product.</strong></p>
   <p class="cs-tldr-item"><strong>In the first 30 days, 86 people completed the guided setup and no support tickets were tied to configuration errors.</strong> Other designers took up the onboarding model and it shaped onboarding in Agent Studio.</p>
   <p class="cs-tldr-item"><strong>Ask AI is live today.</strong> See it at <a href="https://www.algolia.com/products/ai/ask-ai" target="_blank" rel="noopener">algolia.com</a>.</p>
 </section>
-    <h2 class="cs-section-label">Introduction.</h2>
+    <h2 class="cs-section-label">Introduction<span class="stop">.</span></h2>
 <p class="cs-overview">DocSearch has always been a developer product. Teams set it up almost entirely in code. The Algolia dashboard offered only a very basic interface for it.</p>
 <br>
 <p class="cs-overview">Ask AI changed what DocSearch asked of the people running it. An assistant needs a model, an API key, a prompt and a list of the sites it is allowed to answer on. None of that had a home in the product yet.</p>
@@ -65,7 +65,7 @@
   <div class="cs-body">
 
     <div class="cs-section">
-<h2 class="cs-section-label">The fast path and what shipped.</h2>
+<h2 class="cs-section-label">The fast path and what shipped<span class="stop">.</span></h2>
 <p class="cs-p"><strong>Ask AI was brand new, so there was no old version to compare against.</strong> The real comparison is between the fast path the team planned and what shipped.</p>
 <div class="cs-ba">
   <div class="cs-ba-col">
@@ -92,7 +92,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">Getting started.</h2>
+<h2 class="cs-section-label">Getting started<span class="stop">.</span></h2>
 <p class="cs-p"><strong>Before any flows, I ran a kick off so the whole team was talking the same language.</strong> Together we agreed what was required, how it would work and what to call each part.</p>
 <p class="cs-p"><strong>Two terms carried most of the model.</strong> A configuration holds the model settings, such as the provider, the API key and the token limit. A prompt tells the assistant how to answer. We agreed how the two relate. Neither can exist without the other. One configuration can hold several prompts. Deleting a configuration deletes its prompts too.</p>
 <figure class="cs-figure">
@@ -300,7 +300,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">How I designed the setup.</h2>
+<h2 class="cs-section-label">How I designed the setup<span class="stop">.</span></h2>
 <p class="cs-p"><strong>I reframed the work around the job the person setting up Ask AI was trying to do.</strong></p>
 <p class="cs-p"><strong>I tested three versions of the flow with three customer success managers.</strong> They are heavy users of the platform. There was no time to test with customers. The first two versions followed the system. Prompts and configurations were separate things to set up, each with its own branches. The third followed the job instead, with one path and three numbered steps. It tested best and shipped.</p>
 <figure class="cs-figure">
@@ -595,7 +595,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">The roadblocks and how I got past them.</h2>
+<h2 class="cs-section-label">The roadblocks and how I got past them<span class="stop">.</span></h2>
 <div class="cs-decision">
   <h3 class="cs-h2">1. The team wanted the thinner setup so it could ship faster</h3>
   <p class="cs-p"><strong>The engineering manager and the product manager favoured the thin setup.</strong> Senior leadership wanted Ask AI out quickly. I did not argue in the abstract. I walked the team through the flows, showing the pitfalls of a split setup and how the guided flow avoided each one. Then I built a prototype and used it with the team. The prototype is what won their buy in.</p>
@@ -625,7 +625,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">With more time.</h2>
+<h2 class="cs-section-label">With more time<span class="stop">.</span></h2>
 <p class="cs-p">Moving fast meant two trade-offs I would revisit. Both were the right call for the deadline.</p>
 <p class="cs-p"><strong>I would test with the teams who actually set up Ask AI.</strong> Three customer success managers were the quickest way to test the flows. They know the platform deeply. Next I would test with teams who run documentation sites, including less technical ones, to see whether the guided setup holds up for them too.</p>
 <p class="cs-p"><strong>I would measure each step from launch.</strong> Zero configuration tickets suggests the people who set up an assistant could do it without help. Measuring each step would show exactly where the others stopped, so the drop off would be a number rather than a reading of session recordings.</p>
@@ -634,7 +634,7 @@
 <hr class="cs-divider">
 
     <div class="cs-section">
-<h2 class="cs-section-label">Where it landed.</h2>
+<h2 class="cs-section-label">Where it landed<span class="stop">.</span></h2>
 <p class="cs-p"><strong>In the first 30 days, 86 people completed the guided setup and no support tickets were tied to configuration errors.</strong>
 [FIGURE 10 · assets/askai/askai-assistant-created.png · The moment setup completes. The new assistant is listed with its prompt and a banner points to the one step left, adding Ask AI to the documentation site. Sandbox application, no customer data.]</p>
 <p class="cs-p"><strong>The 86 completions were 26.7% of the people who started setup.</strong> Ask AI was a new feature, so there was no earlier flow to compare against. Most people who did not finish never got past the landing screen. Session recordings suggest they were exploring the feature rather than setting up an assistant.</p>
@@ -646,11 +646,11 @@
 
 <!-- footer -->
   <footer class="site-footer">
-    <p class="footer-name">Adam Males.</p>
+    <p class="footer-name">Adam Males<span class="stop">.</span></p>
     <ul class="footer-links">
-      <li><a href="resume.html">Resume</a></li>
-      <li><a href="mailto:adammales@me.com">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/adam-males" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a class="arrow-link" href="resume.html"><span class="arrow-link-label">Resume</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="mailto:adammales@me.com"><span class="arrow-link-label">Email</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="https://www.linkedin.com/in/adam-males" target="_blank" rel="noopener"><span class="arrow-link-label">LinkedIn</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
     </ul>
   </footer>
 <!-- /footer -->

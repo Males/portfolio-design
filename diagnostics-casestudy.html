@@ -14,7 +14,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
@@ -24,17 +24,17 @@
   </nav>
 
   <header class="cs-header">
-    <p class="cs-eyebrow"><a href="https://www.algolia.com" target="_blank" rel="noopener">Algolia</a> · 2026, in progress · Design lead for research, diagnosis, strategy and the V1 designs</p>
-    <h1 class="cs-title">Search diagnostics and debugger tool.</h1>
+    <p class="cs-eyebrow"><a href="https://www.algolia.com" target="_blank" rel="noopener">Algolia</a> <span class="sep">·</span> 2026, in progress <span class="sep">·</span> Design lead for research, diagnosis, strategy and the V1 designs</p>
+    <h1 class="cs-title">Search diagnostics and debugger tool<span class="stop">.</span></h1>
     <section class="cs-tldr" aria-label="Summary">
-  <h2 class="cs-tldr-label">Too long, didn’t read.</h2>
+  <h2 class="cs-tldr-label">Too long, didn’t read<span class="stop">.</span></h2>
   <p class="cs-tldr-item"><strong>A six week tool brief, returned as a diagnosis of why the tool kept dying.</strong></p>
   <p class="cs-tldr-item"><strong>Algolia sells search to businesses.</strong> Their customers tune how results rank inside a dashboard, then look at a page of results and cannot tell why each one landed where it did. A tool would answer that in one place.</p>
   <p class="cs-tldr-item"><strong>I was asked to scope six weeks of build.</strong> I mapped the earlier attempts, built a five claim evidence base, designed and prototyped a first version and ran nine feedback sessions, two of them with the people who diagnose by hand today.</p>
   <p class="cs-tldr-item"><strong>The direction is now endorsed by the VP of Product and the conversation moved from whether to build a tool to who owns it.</strong> I cannot claim a shipped tool, so I do not.</p>
   <p class="cs-tldr-item"><strong>The principal move was spending a build brief on finding out why the build kept failing.</strong> Legibility, turned on the organisation itself.</p>
 </section>
-    <h2 class="cs-section-label">Introduction.</h2>
+    <h2 class="cs-section-label">Introduction<span class="stop">.</span></h2>
 <p class="cs-overview">Algolia sells search to businesses. Their customers tune how results rank inside a dashboard, then look at a page of results and ask two questions. Why these? Why in this order? The answer is spread across half a dozen screens, so most people give up and ask a human. A tool to answer it in one place had been attempted several times inside the company and binned every time.</p>
 <br>
 <p class="cs-overview">I was asked to scope what six weeks of build could achieve. <strong>Instead of designing the tool again, I spent the time finding out why it kept dying, built the evidence base and the first version anyway, then put it through nine feedback sessions, two of them with the people who do the job by hand.</strong> The direction is now endorsed by the VP of Product. The conversation moved from whether to build a tool to who owns it. I cannot claim a shipped tool, so I do not.</p>
@@ -62,7 +62,7 @@
   <div class="cs-body">
 
     <div class="cs-section">
-<h2 class="cs-section-label">Why this mattered.</h2>
+<h2 class="cs-section-label">Why this mattered<span class="stop">.</span></h2>
 <p class="cs-p"><strong>The problem hides inside a stack.</strong> A search result comes out of layers of features, keyword matching, ranking, rules, synonyms, NeuralSearch, re-ranking. When the order looks wrong, the cause is buried in there somewhere. Two different failures wear the same mask. Either the results are wrong, which is a relevance problem, or they are right and badly ordered, an out-of-stock item sitting at the top, which is a ranking problem. You cannot fix either until you know which one you have.</p>
 <p class="cs-p">The person staring at that page mostly cannot tell. Diagnosis today is manual, reassessing hundreds of queries one at a time. It gets worse as AI features stack up, because every new layer is one more place the cause can hide.</p>
 <p class="cs-p"><strong>The features people cannot explain are the ones they switch off.</strong> The usage data is blunt about this. Close to one in four activations of one opaque AI feature were rolled back within the hour, while a comparable feature that showed its working stuck. Explainability here is trust and retention, not a nicety. Every unexplained ranking is a customer one step closer to turning something off.</p>
@@ -71,7 +71,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">The problem I chose to solve.</h2>
+<h2 class="cs-section-label">The problem I chose to solve<span class="stop">.</span></h2>
 <p class="cs-p"><strong>On the surface this was a tool brief. Underneath, it was an ownership problem.</strong> I was asked to scope what six weeks of build could achieve. The easy reading was to design the tool. It would have demoed well. But mapping the prior art on day one showed this was not a new idea. Several teams had each built a version independently and every one had stalled. So I asked the question nobody had stopped on. If it is so obviously needed and so often attempted, why does it keep dying?</p>
 <figure class="cs-figure">
   <img src="assets/diagnostics/diag-storyboard.jpg" width="1428" height="750" loading="lazy" alt="A six frame storyboard of a merchandiser. She wonders why a result is where it is, is overwhelmed by rules, ranking, personalisation, synonyms and NeuralSearch, switches NeuralSearch off, sees a why these results panel, sees a whole index before and after view, then relaxes with the feature back on." />
@@ -83,7 +83,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">My role and scope.</h2>
+<h2 class="cs-section-label">My role and scope<span class="stop">.</span></h2>
 <p class="cs-p"><strong>I did not invent the idea of explaining search ranking. Several people had, before me.</strong> My job was to work out why none of their versions had become a product, then build enough of one to test that answer.</p>
 <p class="cs-p">I owned the prior-art research, the evidence base, the framing, the V1 design and prototype, the nine-session feedback programme and the ownership argument that came out of it. When the build stopped, I wrote the front-end capacity case that followed.</p>
 </div>
@@ -91,7 +91,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">The constraints and tension.</h2>
+<h2 class="cs-section-label">The constraints and tension<span class="stop">.</span></h2>
 <p class="cs-p"><strong>The demand was over-proven and re-proving it was the trap.</strong> The need was documented across half a dozen teams, so re-running discovery would have burned the six weeks on the one thing nobody disputed. Yet a design with no sponsor was exactly what had killed every previous attempt.</p>
 <p class="cs-p">The people who feel this pain, solutions engineers, merchandisers, the customers themselves, cannot build the fix. The team who can build it does not feel the pain. That split is structural rather than personal, which is why no amount of better design had ever moved it.</p>
 <figure class="cs-figure">
@@ -131,7 +131,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">Key decisions I drove.</h2>
+<h2 class="cs-section-label">Key decisions I drove<span class="stop">.</span></h2>
 <div class="cs-decision">
   <h3 class="cs-h2">1. Built a five-claim evidence base instead of re-running discovery</h3>
   <p class="cs-p"><strong>I paired every claim with a customer voice and a usage number.</strong> Customers cannot tell why results are poor. Diagnosis is manual. It worsens as features stack. It carries a cost. The demand is repeated. Each of the five had a quote and a figure behind it, pulled from sales calls and product analytics. The rollback pattern turned the cost claim from the weakest leg into the strongest, because it showed people abandoning a feature within the hour rather than complaining about it.</p>
@@ -179,7 +179,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">How I influenced direction.</h2>
+<h2 class="cs-section-label">How I influenced direction<span class="stop">.</span></h2>
 <p class="cs-p"><strong>The highest-value move was naming the split, not drawing the screen.</strong> The people who had each built a version gave me the same diagnosis without prompting. The idea is sound and wanted, it just has no owner. I put that in writing and made it the spine of the proposal.</p>
 <p class="cs-p">The rules panel shows what the same discipline bought on the screen itself. I made several rules on one query in the live product, found only one of them did anything and found nothing anywhere that explained why. Engine ground truth showed the behaviour presents as "the first rule I made wins". That reading is correct for the wrong reason. Dashboard-created rules are tie-broken on an internal identifier that happens to sort by creation time and nothing in the product exposes it. So the design retires the claim my own panel had been making and refuses the plausible rebuttal too, because both were wrong.</p>
 <div class="cs-outcome">
@@ -195,7 +195,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">Outcomes.</h2>
+<h2 class="cs-section-label">Outcomes<span class="stop">.</span></h2>
 <p class="cs-p"><strong>The outcome is a shift, not a screen.</strong> The direction is endorsed by the VP of Product, whose framing matched mine independently. A missing sponsor was what stalled every previous attempt, so that endorsement is the outcome that matters most.</p>
 <p class="cs-p">When front-end capacity said no, I stopped pushing code into production. The feature flag I shipped is merged. The draft pull requests were parked behind a published handover rather than closed, because the specs and the verified traps are what a future engineer actually inherits. The effort went into prototypes, which needed no reviewer, plus the capacity case, written as an argument with a cost attached rather than a gallery of unbuilt work. A gallery earns sympathy and not capacity.</p>
 <div class="cs-outcomes-grid">
@@ -225,7 +225,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">Why this demonstrates principal level capability.</h2>
+<h2 class="cs-section-label">Why this demonstrates principal level capability<span class="stop">.</span></h2>
 <p class="cs-p"><strong>The principal signal is not that I designed a diagnostics panel.</strong> It is that, handed a tool to design, I asked why the tool kept dying and returned a diagnosis of the organisation instead.</p>
 <p class="cs-p">This work shows that I can take an ambiguous brief and find the real problem underneath it, build an evidence base that survives scrutiny from the technical ground truth, design and build a working prototype on the production design system, run a feedback programme and publish its trail, then hold a technically honest line when reviewers pull in opposite directions. It also shows where I spend effort once a route closes. The version of this where I keep pushing code into production is the version where the argument gets weaker, because the strongest artifact was never the code.</p>
 </div>
@@ -233,7 +233,7 @@
 <hr class="cs-divider">
 
     <div class="cs-section">
-<h2 class="cs-section-label">Reflection.</h2>
+<h2 class="cs-section-label">Reflection<span class="stop">.</span></h2>
 <p class="cs-p"><strong>The tool was never the problem.</strong> The design had been proved doable several times over. What none of those attempts had was an owner. No amount of polish fixes that.</p>
 <div class="cs-note">
   <p>"This is not fundamentally a UI problem." An advisory strategist, in an internal feedback session.</p>
@@ -249,11 +249,11 @@
 
 <!-- footer -->
   <footer class="site-footer">
-    <p class="footer-name">Adam Males.</p>
+    <p class="footer-name">Adam Males<span class="stop">.</span></p>
     <ul class="footer-links">
-      <li><a href="resume.html">Resume</a></li>
-      <li><a href="mailto:adammales@me.com">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/adam-males" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a class="arrow-link" href="resume.html"><span class="arrow-link-label">Resume</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="mailto:adammales@me.com"><span class="arrow-link-label">Email</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="https://www.linkedin.com/in/adam-males" target="_blank" rel="noopener"><span class="arrow-link-label">LinkedIn</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
     </ul>
   </footer>
 <!-- /footer -->

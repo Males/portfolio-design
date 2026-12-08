@@ -14,7 +14,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
@@ -24,10 +24,10 @@
   </nav>
 
   <header class="cs-header">
-    <p class="cs-eyebrow"><a href="https://www.zencargo.com" target="_blank" rel="noopener">Zencargo</a> · 2019 to 2023 · Design lead</p>
-    <h1 class="cs-title">Centralised cargo model for supply chain.</h1>
+    <p class="cs-eyebrow"><a href="https://www.zencargo.com" target="_blank" rel="noopener">Zencargo</a> <span class="sep">·</span> 2019 to 2023 <span class="sep">·</span> Design lead</p>
+    <h1 class="cs-title">Centralised cargo model for supply chain<span class="stop">.</span></h1>
     <section class="cs-tldr" aria-label="Summary">
-  <h2 class="cs-tldr-label">Too long, didn’t read.</h2>
+  <h2 class="cs-tldr-label">Too long, didn’t read<span class="stop">.</span></h2>
   <p class="cs-tldr-item"><strong>A page level complaint about shipment status that turned out to be a modelling problem.</strong></p>
   <p class="cs-tldr-item"><strong>Zencargo is a digital freight forwarder.</strong> Its platform shows importers where their cargo is, what has happened to it and whether they need to act.</p>
   <p class="cs-tldr-item"><strong>I led the design direction for a new visibility experience</strong> and moved the team from incremental UI fixes to a cargo centred model of the journey.</p>
@@ -35,7 +35,7 @@
   <p class="cs-tldr-item"><strong>The principal move was changing the success criteria from fixing a page to modelling the journey</strong> and getting three functions to sign up to it.</p>
   <p class="cs-tldr-item"><strong>Zencargo's platform is live today.</strong> See it at <a href="https://www.zencargo.com/ai-platform/" target="_blank" rel="noopener">zencargo.com</a>.</p>
 </section>
-    <h2 class="cs-section-label">Introduction.</h2>
+    <h2 class="cs-section-label">Introduction<span class="stop">.</span></h2>
 <p class="cs-overview">Zencargo customers were frustrated by poor shipment visibility. In a fragmented logistics environment shaped by manual handoffs, changing routes and incomplete data, customers often could not tell where cargo was, what had happened or whether they needed to act.</p>
 <br>
 <p class="cs-overview">What looked like a page-level UX problem was actually a deeper issue with how cargo journeys were modelled, structured and communicated. <strong>I led the design direction for a new visibility experience that shifted the team from incremental UI fixes to a more scalable, cargo-centred model</strong>, helping create an early foundation for Zencargo's broader digital twin strategy.</p>
@@ -63,7 +63,7 @@
   <div class="cs-body">
 
     <div class="cs-section">
-<h2 class="cs-section-label">Why this mattered.</h2>
+<h2 class="cs-section-label">Why this mattered<span class="stop">.</span></h2>
 <p class="cs-p"><strong>Customers were complaining because they lacked reliable visibility into shipment progress.</strong> The existing experience made it difficult to understand where cargo was, what stage it had reached and whether there was a problem worth investigating.</p>
 <p class="cs-p">This was not just frustrating for customers. It also created pressure internally.</p>
 <ul class="cs-list">
@@ -77,7 +77,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">The problem I chose to solve.</h2>
+<h2 class="cs-section-label">The problem I chose to solve<span class="stop">.</span></h2>
 <p class="cs-p"><strong>Supply chains are messy.</strong> Cargo moves through multiple handoffs, documents are often exchanged manually and routes change in ways the system does not always capture cleanly.</p>
 <p class="cs-p">At the same time, Zencargo was moving from a monolith toward microservices. That exposed a bigger constraint. The existing data model and information architecture could not accurately represent the complexity of real cargo journeys, especially around transshipments, exceptions and partial confirmations.</p>
 <p class="cs-p">The challenge was not just to redesign a page. It was to create a model that was three things.</p>
@@ -133,7 +133,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">My role and scope.</h2>
+<h2 class="cs-section-label">My role and scope<span class="stop">.</span></h2>
 <p class="cs-p"><strong>I led the design work across discovery, framing, concept development, testing and stakeholder alignment.</strong></p>
 <figure class="cs-figure">
   <img src="assets/zencargo/zencargo-sketches.png" width="1364" height="775" loading="lazy" alt="Three hand drawn sketches on dotted paper. A collapsible list of journey stages from booking creation to delivery, a template for a milestone row with cargo items, dates and delays, and two collection milestones showing containers collected and a warning to upload a packing list." />
@@ -153,7 +153,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">The constraints and tension.</h2>
+<h2 class="cs-section-label">The constraints and tension<span class="stop">.</span></h2>
 <p class="cs-p"><strong>Early research showed the issue was not simply clutter.</strong> The deeper problem was that the product was organised around the wrong unit of understanding.</p>
 <p class="cs-p">Shipment and purchase order information was difficult to scan because the information architecture did not reflect how users actually reasoned about cargo movement and exceptions. Through research, journey mapping and collaboration with domain experts, I identified that <strong>cargo, not shipments or orders, needed to become the primary organising model.</strong></p>
 <p class="cs-p">That changed the direction of the work. Instead of forcing transshipment handling into the existing structure, I helped the team shift toward a cargo-centred model that could better represent route progress, milestones and exceptions.</p>
@@ -239,7 +239,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">Key decisions I drove.</h2>
+<h2 class="cs-section-label">Key decisions I drove<span class="stop">.</span></h2>
 <div class="cs-decision">
   <h3 class="cs-h2">1. Shifted the team away from cosmetic fixes</h3>
   <p class="cs-p"><strong>The PM initially wanted to keep the scope small and work within the existing model.</strong> I pushed back, using research and service mapping to show that this would still leave customers with partial and misleading visibility.</p>
@@ -620,7 +620,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">How I influenced direction.</h2>
+<h2 class="cs-section-label">How I influenced direction<span class="stop">.</span></h2>
 <p class="cs-p"><strong>As the work developed, we realised the impact reached beyond one team.</strong> Multiple product teams were working on the same page and adjacent workflows, creating overlap, rework and conflicting changes.</p>
 <p class="cs-p">We had to stop and restart several times as new dependencies surfaced. To stabilise progress, I helped introduce a review mechanism so impacted teams could be consulted and sign off on direction as the work evolved.</p>
 <div class="cs-outcome">
@@ -632,7 +632,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">Outcomes.</h2>
+<h2 class="cs-section-label">Outcomes<span class="stop">.</span></h2>
 <p class="cs-p"><strong>Because I left Zencargo before the work was fully rolled out, I am not claiming shipped performance metrics.</strong> The outcomes I can credibly stand behind are the decisions, alignment and foundations the work created.</p>
 <div class="cs-outcomes-grid">
   <div class="outcome-row">
@@ -665,7 +665,7 @@
 <hr class="cs-divider">
 
 <div class="cs-section">
-<h2 class="cs-section-label">Why this demonstrates principal level capability.</h2>
+<h2 class="cs-section-label">Why this demonstrates principal level capability<span class="stop">.</span></h2>
 <p class="cs-p"><strong>This project demonstrates how I work at a broader level than feature delivery alone.</strong> I did not just redesign a page. I identified the deeper problem beneath the interface, influenced the team to invest in a more durable direction, shaped a key product principle around trust and visibility and helped create a reusable foundation that extended beyond one release.</p>
 <p class="cs-p">The skills this shows are service design, domain modelling, cross functional facilitation, research strategy and product strategy.</p>
 <p class="cs-p"><strong>That is the kind of work I want to do more of, connecting user needs, product direction and systems-level thinking to create value that lasts.</strong></p>
@@ -674,7 +674,7 @@
 <hr class="cs-divider">
 
     <div class="cs-section">
-<h2 class="cs-section-label">Reflection.</h2>
+<h2 class="cs-section-label">Reflection<span class="stop">.</span></h2>
 <p class="cs-p"><strong>The work I want to do more of is the work that connects user needs, product direction and systems level thinking.</strong> Zencargo is the clearest case I have of the three meeting on one problem. The user need was a trustworthy answer about where cargo was. The product direction was whether to patch a page or change the model underneath it. The systems level thinking was the cargo centred structure that made a trustworthy answer possible at all.</p>
 <p class="cs-p">Value that lasts is the part I would still test for. What I would point to here is not the interface. It is the shared model, which became an early foundation for the digital twin direction rather than a fix for one release.</p>
 <div class="cs-note">
@@ -687,11 +687,11 @@
 
 <!-- footer -->
   <footer class="site-footer">
-    <p class="footer-name">Adam Males.</p>
+    <p class="footer-name">Adam Males<span class="stop">.</span></p>
     <ul class="footer-links">
-      <li><a href="resume.html">Resume</a></li>
-      <li><a href="mailto:adammales@me.com">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/adam-males" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a class="arrow-link" href="resume.html"><span class="arrow-link-label">Resume</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="mailto:adammales@me.com"><span class="arrow-link-label">Email</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="https://www.linkedin.com/in/adam-males" target="_blank" rel="noopener"><span class="arrow-link-label">LinkedIn</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
     </ul>
   </footer>
 <!-- /footer -->
