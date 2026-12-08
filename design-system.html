@@ -3,688 +3,195 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- meta+icons -->
-  <meta name="description" content="Design system work by Adam Males, product designer." />
+  <meta name="description" content="Design system for adammales.co.uk. Colour, type, and the pieces used across the site." />
   <meta property="og:title" content="Adam Males — Design System" />
-  <meta property="og:description" content="Design system work by Adam Males, product designer." />
+  <meta property="og:description" content="Design system for adammales.co.uk. Colour, type, and the pieces used across the site." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <!-- /meta+icons -->
   <title>Adam Males — Design System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:    #F7F7F5;
-      --ink:   #181818;
-      --ink-2: #525252;
-      --ink-3: #616161;
-      --rule:  #E0E0DE;
-      --f:     'Inter', system-ui, sans-serif;
-
-      --t-xs:   11px;
-      --t-sm:   13px;
-      --t-base: 16px;
-      --t-md:   18px;
-      --t-lg:   32px;
-      --t-hero: 80px;
-      --t-footer: 40px;
-
-      --pad: 80px;
-    }
-
-    html, body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--f);
-      max-width: 1440px;
-      width: 100%;
+    .ds-wrap {
+      max-width: 1168px;
       margin: 0 auto;
-      -webkit-font-smoothing: antialiased;
-      font-feature-settings: 'ss01' 1, 'cv05' 1;
+      padding: 72px var(--gut) 0;
     }
-
-    /* ─── PAGE HEADER ───────────────────────────────────────── */
-    .ds-header {
-      padding: 64px var(--pad) 56px;
-      border-bottom: 1px solid var(--rule);
+    @media (min-width: 900px) {
+      .ds-wrap { padding-left: 48px; padding-right: 48px; }
     }
-
-    .ds-title {
-      font-size: var(--t-xs);
-      font-weight: 500;
-      color: var(--ink-3);
-      margin-bottom: 12px;
-    }
-
-    .ds-name {
-      font-size: 48px;
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      color: var(--ink);
-      line-height: 1;
-      margin-bottom: 12px;
-    }
-
-    .ds-desc {
-      font-size: var(--t-base);
-      font-weight: 300;
+    .ds-kicker {
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.6;
       color: var(--ink-2);
+      margin: 0;
     }
-
-    /* ─── SECTION ───────────────────────────────────────────── */
-    .ds-section {
-      padding: 64px var(--pad);
-      border-bottom: 1px solid var(--rule);
+    h1.ds-name {
+      font-size: clamp(56px, 8vw, 96px);
+      line-height: 0.88;
+      letter-spacing: -0.05em;
+      margin: 12px 0 20px;
     }
-
-    .ds-section-title {
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--ink);
-      margin-bottom: 48px;
-    }
-
-    /* ─── COLOUR ────────────────────────────────────────────── */
-    .color-grid {
+    .ds-lead { max-width: 40rem; font-size: 18px; line-height: 1.6; margin: 0; }
+    .ds-section { margin-top: 88px; }
+    h2.ds-label { font-size: clamp(28px, 4vw, 36px); margin: 0 0 12px; }
+    .ds-note { max-width: 40rem; color: var(--ink-2); font-size: 16px; line-height: 1.5; margin: 0 0 28px; }
+    .swatch-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 20px 16px;
     }
-
-    .color-swatch {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .swatch-block {
-      height: 80px;
-      border-radius: 4px;
-      border: 1px solid var(--rule);
-    }
-
-    .swatch-name {
-      font-size: var(--t-sm);
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .swatch-value {
-      font-size: var(--t-xs);
-      font-weight: 400;
-      color: var(--ink-3);
-      font-variant-numeric: tabular-nums;
-      margin-top: 2px;
-    }
-
-    .swatch-ratio {
-      font-size: var(--t-xs);
-      font-weight: 400;
-      color: var(--ink-3);
-    }
-
-    /* ─── TYPOGRAPHY ────────────────────────────────────────── */
-    .type-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
+    .swatch-grid + .ds-group { margin-top: 40px; }
+    .ds-group { margin: 0 0 12px; font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+    .swatch-block { height: 72px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+    .ds-wrap .work-list > li { margin: 0; }
+    .swatch-name { margin-top: 10px; font-size: 16px; font-weight: 700; }
+    .swatch-value { font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-top: 2px; }
     .type-row {
       display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 40px;
-      align-items: baseline;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .type-row:first-child { border-top: 1px solid var(--rule); }
-
-    .type-meta { display: flex; flex-direction: column; gap: 4px; }
-
-    .type-token {
-      font-size: var(--t-xs);
-      font-weight: 500;
-      color: var(--ink-3);
-    }
-
-    .type-spec {
-      font-size: var(--t-xs);
-      font-weight: 400;
-      color: var(--ink-3);
-    }
-
-    .type-sample-xs   { font-size: 12px; font-weight: 600; color: var(--ink-2); }
-    .type-sample-head { font-size: 24px; font-weight: 600; color: var(--ink); line-height: 1.25; }
-    .type-sample-sm   { font-size: var(--t-sm);   font-weight: 400; color: var(--ink-2); }
-    .type-sample-base { font-size: var(--t-base); font-weight: 300; color: var(--ink-2); line-height: 1.7; }
-    .type-sample-md   { font-size: var(--t-md);   font-weight: 500; color: var(--ink); letter-spacing: -0.015em; }
-    .type-sample-lg   { font-size: var(--t-lg);   font-weight: 600; color: var(--ink); letter-spacing: -0.025em; line-height: 1; }
-    .type-sample-hero { font-size: 56px;           font-weight: 700; color: var(--ink); letter-spacing: -0.04em;  line-height: 0.92; }
-
-    /* ─── SPACING ───────────────────────────────────────────── */
-    .spacing-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .spacing-row {
-      display: flex;
-      align-items: center;
+      grid-template-columns: 180px minmax(0, 1fr);
       gap: 24px;
-    }
-
-    .spacing-label {
-      font-size: var(--t-xs);
-      font-weight: 500;
-      color: var(--ink-3);
-      width: 80px;
-      flex-shrink: 0;
-    }
-
-    .spacing-bar {
-      background: var(--ink);
-      height: 4px;
-      border-radius: 2px;
-    }
-
-    .spacing-value {
-      font-size: var(--t-sm);
-      font-weight: 300;
-      color: var(--ink-3);
-      white-space: nowrap;
-    }
-
-    /* ─── COMPONENTS ────────────────────────────────────────── */
-    .component-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-    }
-
-    .component-block { display: flex; flex-direction: column; gap: 16px; }
-
-    .component-label {
-      font-size: var(--t-xs);
-      font-weight: 500;
-      color: var(--ink-3);
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    /* Nav */
-    .demo-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 24px;
-      height: 60px;
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-    }
-
-    .demo-nav-name {
-      font-size: var(--t-sm);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-    }
-
-    .demo-nav-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-    }
-
-    .demo-nav-links a {
-      font-size: var(--t-sm);
-      font-weight: 400;
-      color: var(--ink-3);
-      text-decoration: none;
-    }
-
-    /* Timeline entry */
-    .demo-tl {
-      padding: 24px;
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-    }
-
-    .demo-tl-header {
-      display: flex;
-      justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 4px;
+      padding: 22px 0;
+      border-top: 1px solid var(--hair);
     }
-
-    .demo-tl-company {
-      font-size: var(--t-lg);
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      line-height: 1;
+    .type-row:first-of-type { border-top: 2px solid var(--line); }
+    .type-meta { font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+    .type-display {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      margin: 0;
     }
-
-    .demo-tl-dates {
-      font-size: var(--t-sm);
-      font-weight: 300;
-      color: var(--ink-3);
+    .type-body { margin: 0; font-size: 18px; line-height: 1.6; }
+    .type-title { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+    .type-mono { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+    .ds-hero-sample {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      padding: 28px 32px;
+      margin-top: 8px;
     }
-
-    .demo-tl-meta {
-      font-size: var(--t-sm);
-      color: var(--ink-3);
-      margin-bottom: 20px;
+    .ds-hero-sample .hero-statement { margin: 0; }
+    .ds-links { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; margin-top: 8px; }
+    .rule-row { padding: 20px 0; }
+    .rule-strong { border-top: 2px solid var(--line); }
+    .rule-hair { border-top: 1px solid var(--hair); }
+    .rule-name { margin: 14px 0 0; font-weight: 700; }
+    .rule-note { margin: 2px 0 0; color: var(--ink-2); font-size: 16px; }
+    @media (max-width: 640px) {
+      .type-row { grid-template-columns: 1fr; gap: 8px; }
     }
-
-    .demo-proj-link {
-      font-size: var(--t-md);
-      font-weight: 500;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: -0.015em;
-    }
-
-    .demo-proj-link::after {
-      content: ' ↗';
-      font-size: var(--t-sm);
-      color: var(--ink-3);
-      font-weight: 400;
-    }
-
-    .demo-proj-locked {
-      font-size: var(--t-md);
-      font-weight: 500;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-      opacity: 0.35;
-      display: block;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--rule);
-    }
-
-    /* Section label */
-    .demo-sec-label {
-      font-size: var(--t-xs);
-      font-weight: 500;
-      color: var(--ink-3);
-    }
-
-    /* Availability */
-    .demo-avail {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .demo-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #4A8C62;
-    }
-
-    .demo-avail-text {
-      font-size: var(--t-sm);
-      color: var(--ink-3);
-    }
-
-    /* Writing entry */
-    .demo-writing {
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .demo-writing-entry {
-      display: grid;
-      grid-template-columns: 40px 1fr;
-      gap: 28px;
-      align-items: baseline;
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--rule);
-      text-decoration: none;
-    }
-
-    .demo-writing-entry:last-child { border-bottom: none; }
-
-    .demo-w-year  { font-size: var(--t-sm); font-weight: 300; color: var(--ink-3); }
-    .demo-w-title { font-size: var(--t-md); font-weight: 500; color: var(--ink); letter-spacing: -0.015em; }
-
-    /* Divider */
-    .demo-rule {
-      height: 1px;
-      background: var(--rule);
-      width: 100%;
-    }
-
-    /* Rule usage note */
-    .rule-usage {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 32px;
-    }
-
-    .rule-item { display: flex; flex-direction: column; gap: 12px; }
-
-    .rule-label {
-      font-size: var(--t-xs);
-      font-weight: 500;
-      color: var(--ink-3);
-    }
-
-    .rule-note {
-      font-size: var(--t-sm);
-      font-weight: 300;
-      color: var(--ink-2);
-      line-height: 1.6;
-    }
-    /* phones and small tablets, same breakpoints as the rest of the site */
-    @media (max-width: 720px) {
-      :root { --pad: 40px; }
-      .color-grid { grid-template-columns: repeat(2, 1fr); }
-      .type-row { grid-template-columns: 1fr; gap: 12px; }
-      .component-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-      :root { --pad: 24px; }
-      .type-sample-hero { font-size: 44px; }
-      .type-sample-lg, .type-sample-head, .type-sample-base { overflow-wrap: anywhere; }
-    }
-
-    /* footer */
-    .site-footer { padding: 40px var(--pad) 96px; border-top: 1px solid #E0E0DE; }
-    .footer-name { font-size: 32px; font-weight: 600; line-height: 1; letter-spacing: -0.8px; color: #181818; }
-    .footer-links { display: flex; gap: 32px; padding-top: 12px; list-style: none; }
-    .footer-links a { font-size: 13px; line-height: 1.5; color: #181818; text-decoration: underline; text-decoration-color: #616161; text-underline-offset: 3px; border-radius: 3px; padding: 2px 4px; margin: -2px -4px; }
-    .footer-links a:hover { color: #F7F7F5; background-color: #181818; text-decoration: none; }
-    @media (max-width: 480px) { .footer-links { flex-direction: column; gap: 4px; } }
-    /* /footer */
-    .cs-ph-demo { aspect-ratio: 16 / 10; border-radius: 4px; border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center;
-      background-color: #EFEFEC;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 2L22 12L12 22L2 12Z' fill='%23E2E2DF'/%3E%3C/svg%3E");
-      background-size: 24px 24px; }
-    .cs-ph-demo span { background: var(--bg); padding: 8px 12px; border-radius: 4px; font-size: 13px; color: var(--ink-2); }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <div class="ds-header">
-    <p class="ds-title">Design System</p>
-    <h1 class="ds-name">Adam Males</h1>
-    <p class="ds-desc">Tokens, type scale, spacing, and components used across the portfolio.</p>
-  </div>
+  <div class="ds-wrap">
+    <p class="ds-kicker">adammales.co.uk</p>
+    <h1 class="ds-name">Design system<span class="stop">.</span></h1>
+    <p class="ds-lead">Colour, type, and the pieces the site actually uses. The specimens below are the same styles as the pages.</p>
 
-  <!-- COLOUR -->
-  <div class="ds-section">
-    <h2 class="ds-section-title">Colour.</h2>
-    <div class="color-grid">
-      <div class="color-swatch">
-        <div class="swatch-block" style="background:#F7F7F5;"></div>
-        <div>
-          <p class="swatch-name">Background</p>
-          <p class="swatch-value">--bg · #F7F7F5</p>
-        </div>
+    <section class="ds-section">
+      <h2 class="ds-label">Colour<span class="stop">.</span></h2>
+      <p class="ds-note">The page and the hero swap. In light mode the page is warm paper and the hero is near black. In dark mode that flips. The accent stays the same.</p>
+      <p class="ds-group">Light</p>
+      <div class="swatch-grid">
+        <div><div class="swatch-block" style="background:#F4F4F0;"></div><p class="swatch-name">Background</p><p class="swatch-value">--bg #F4F4F0</p></div>
+        <div><div class="swatch-block" style="background:#0F0F0F;"></div><p class="swatch-name">Ink</p><p class="swatch-value">--ink #0F0F0F</p></div>
+        <div><div class="swatch-block" style="background:#4A4A46;"></div><p class="swatch-name">Ink 2</p><p class="swatch-value">--ink-2 #4A4A46</p></div>
+        <div><div class="swatch-block" style="background:#C6C6BE;"></div><p class="swatch-name">Hair</p><p class="swatch-value">--hair #C6C6BE</p></div>
+        <div><div class="swatch-block" style="background:#4B42FF;"></div><p class="swatch-name">Accent</p><p class="swatch-value">--accent #4B42FF</p></div>
+        <div><div class="swatch-block" style="background:#0E0E0D;"></div><p class="swatch-name">Hero</p><p class="swatch-value">--hero-bg #0E0E0D</p></div>
       </div>
-      <div class="color-swatch">
-        <div class="swatch-block" style="background:#181818;"></div>
-        <div>
-          <p class="swatch-name">Ink</p>
-          <p class="swatch-value">--ink · #181818</p>
-          <p class="swatch-ratio">16.55:1 — AA ✓</p>
-        </div>
+      <p class="ds-group">Dark</p>
+      <div class="swatch-grid">
+        <div><div class="swatch-block" style="background:#0E0E0D;"></div><p class="swatch-name">Background</p><p class="swatch-value">--bg #0E0E0D</p></div>
+        <div><div class="swatch-block" style="background:#F2F2EE;"></div><p class="swatch-name">Ink</p><p class="swatch-value">--ink #F2F2EE</p></div>
+        <div><div class="swatch-block" style="background:#A3A39C;"></div><p class="swatch-name">Ink 2</p><p class="swatch-value">--ink-2 #A3A39C</p></div>
+        <div><div class="swatch-block" style="background:#3A3A36;"></div><p class="swatch-name">Hair</p><p class="swatch-value">--hair #3A3A36</p></div>
+        <div><div class="swatch-block" style="background:#4B42FF;"></div><p class="swatch-name">Accent</p><p class="swatch-value">--accent #4B42FF</p></div>
+        <div><div class="swatch-block" style="background:#F4F4F0;"></div><p class="swatch-name">Hero</p><p class="swatch-value">--hero-bg #F4F4F0</p></div>
       </div>
-      <div class="color-swatch">
-        <div class="swatch-block" style="background:#525252;"></div>
-        <div>
-          <p class="swatch-name">Ink 2</p>
-          <p class="swatch-value">--ink-2 · #525252</p>
-          <p class="swatch-ratio">7.28:1 — AA ✓</p>
-        </div>
-      </div>
-      <div class="color-swatch">
-        <div class="swatch-block" style="background:#616161;"></div>
-        <div>
-          <p class="swatch-name">Ink 3</p>
-          <p class="swatch-value">--ink-3 · #616161</p>
-          <p class="swatch-ratio">5.77:1 — AA ✓</p>
-        </div>
-      </div>
-      <div class="color-swatch">
-        <div class="swatch-block" style="background:#E0E0DE;"></div>
-        <div>
-          <p class="swatch-name">Rule</p>
-          <p class="swatch-value">--rule · #E0E0DE</p>
-          <p class="swatch-ratio">Borders only</p>
-        </div>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- TYPOGRAPHY -->
-  <div class="ds-section">
-    <h2 class="ds-section-title">Typography, Inter Variable.</h2>
-    <div class="type-rows">
+    <section class="ds-section">
+      <h2 class="ds-label">Type<span class="stop">.</span></h2>
+      <p class="ds-note">Gabarito extra bold for headings. Onest for everything you read. JetBrains Mono for years and meta. A heading ends with an accent stop. A separator dot is the same colour.</p>
       <div class="type-row">
-        <div class="type-meta">
-          <span class="type-token">Label</span>
-          <span class="type-spec">12px · 600 · sentence case, no tracking</span>
-        </div>
-        <span class="type-sample-xs">My role.</span>
+        <p class="type-meta">Display<br>Gabarito 800</p>
+        <p class="type-display">Selected work<span class="stop">.</span></p>
       </div>
       <div class="type-row">
-        <div class="type-meta">
-          <span class="type-token">--t-head</span>
-          <span class="type-spec">24px · 600 · section headings</span>
-        </div>
-        <span class="type-sample-head">Why this mattered.</span>
+        <p class="type-meta">Title<br>Onest 700</p>
+        <p class="type-title">Leading and growing designers</p>
       </div>
       <div class="type-row">
-        <div class="type-meta">
-          <span class="type-token">--t-sm</span>
-          <span class="type-spec">13px · 400 · body small</span>
-        </div>
-        <span class="type-sample-sm">Meta, dates, captions, nav links</span>
+        <p class="type-meta">Body<br>Onest 400, 18px</p>
+        <p class="type-body">Product designer who makes complex, invisible systems make sense to the people who depend on them.</p>
       </div>
       <div class="type-row">
-        <div class="type-meta">
-          <span class="type-token">--t-base</span>
-          <span class="type-spec">16px · 300 · 1.7 leading</span>
-        </div>
-        <span class="type-sample-base">Body copy. Making technically complex systems feel simple and clear.</span>
+        <p class="type-meta">Meta<br>JetBrains Mono 13px</p>
+        <p class="type-mono">2026</p>
       </div>
       <div class="type-row">
-        <div class="type-meta">
-          <span class="type-token">--t-md</span>
-          <span class="type-spec">18px · 500 · −0.015em</span>
-        </div>
-        <span class="type-sample-md">Project links, writing titles</span>
+        <p class="type-meta">Accent<br>#4B42FF</p>
+        <p class="type-body">Matillion <span class="sep">·</span> 2023 to 2025 <span class="sep">·</span> Group Product Designer</p>
       </div>
-      <div class="type-row">
-        <div class="type-meta">
-          <span class="type-token">--t-lg</span>
-          <span class="type-spec">32px · 600 · −0.025em</span>
-        </div>
-        <span class="type-sample-lg">Matillion</span>
+    </section>
+
+    <section class="ds-section">
+      <h2 class="ds-label">Links<span class="stop">.</span></h2>
+      <p class="ds-note">Arrow links draw the underline from the left and nudge the arrow. Words inside the hero highlight from the left.</p>
+      <div class="ds-links">
+        <a class="arrow-link" href="#"><span class="arrow-link-label">See the work</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       </div>
-      <div class="type-row">
-        <div class="type-meta">
-          <span class="type-token">--t-hero</span>
-          <span class="type-spec">clamp(48px, 8vw, 80px) · 700 · −0.04em</span>
-        </div>
-        <span class="type-sample-hero">Adam<br>Males.</span>
+      <div class="ds-hero-sample">
+        <p class="hero-statement">Find out more in my <a href="resume.html">resume</a>.</p>
       </div>
-    </div>
+    </section>
+    <section class="ds-section">
+    <h2 class="ds-label">Work list<span class="stop">.</span></h2>
+    <p class="ds-note">A heavy rule opens the list. Hairlines sit between rows. Hover fills the row and shifts the title. On the homepage the two lists share one width and run to the page edge, with 48px of padding on a wide screen.</p>
+    <ul class="work-list">
+      <li><a class="work-row" href="leadership-casestudy.html">
+        <span class="work-main"><span class="work-title">Leading and growing designers</span><span class="work-company">Matillion</span></span>
+        <span class="work-year">2025</span>
+      </a></li>
+      <li><a class="work-row" href="diagnostics-casestudy.html">
+        <span class="work-main"><span class="work-title">Search diagnostics and debugger tool</span><span class="work-company">Algolia</span></span>
+        <span class="work-year">2026</span>
+      </a></li>
+    </ul>
+    </section>
+
+    <section class="ds-section">
+      <h2 class="ds-label">Rules<span class="stop">.</span></h2>
+      <div class="rule-row rule-strong">
+        <p class="rule-name">Structural</p>
+        <p class="rule-note">2px, the ink colour. Opens a list, a case study section, or the resume body.</p>
+      </div>
+      <div class="rule-row rule-hair">
+        <p class="rule-name">Hairline</p>
+        <p class="rule-note">1px, between rows, entries, and above the footer.</p>
+      </div>
+    </section>
   </div>
 
-  <!-- SPACING -->
-  <div class="ds-section">
-    <h2 class="ds-section-title">Spacing.</h2>
-    <div class="spacing-rows">
-      <div class="spacing-row">
-        <span class="spacing-label">4px</span>
-        <div class="spacing-bar" style="width:4px;"></div>
-        <span class="spacing-value">Micro — eyebrow to company name</span>
-      </div>
-      <div class="spacing-row">
-        <span class="spacing-label">12px</span>
-        <div class="spacing-bar" style="width:12px;"></div>
-        <span class="spacing-value">Small — footer link gap</span>
-      </div>
-      <div class="spacing-row">
-        <span class="spacing-label">20px</span>
-        <div class="spacing-bar" style="width:20px;"></div>
-        <span class="spacing-value">Base — cap label to list</span>
-      </div>
-      <div class="spacing-row">
-        <span class="spacing-label">32px</span>
-        <div class="spacing-bar" style="width:32px;"></div>
-        <span class="spacing-value">Medium — hero name to statement</span>
-      </div>
-      <div class="spacing-row">
-        <span class="spacing-label">40px</span>
-        <div class="spacing-bar" style="width:40px;"></div>
-        <span class="spacing-value">Large — timeline entry padding</span>
-      </div>
-      <div class="spacing-row">
-        <span class="spacing-label">64px</span>
-        <div class="spacing-bar" style="width:64px;"></div>
-        <span class="spacing-value">XL — section label top padding</span>
-      </div>
-      <div class="spacing-row">
-        <span class="spacing-label">96px</span>
-        <div class="spacing-bar" style="width:96px;"></div>
-        <span class="spacing-value">Hero top/bottom padding</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- COMPONENTS -->
-  <div class="ds-section">
-    <h2 class="ds-section-title">Components.</h2>
-    <div class="component-grid">
-
-      <div class="component-block">
-        <p class="component-label">Nav</p>
-        <nav class="demo-nav">
-          <span class="demo-nav-name">Adam Males</span>
-          <ul class="demo-nav-links">
-            <li><a href="#">Resume</a></li>
-            <li><a href="#">Contact</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div class="component-block">
-        <p class="component-label">Section Label + Availability</p>
-        <div style="display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid var(--rule);border-radius:4px;">
-          <span class="demo-sec-label">Work</span>
-          <div class="demo-avail">
-            <span class="demo-dot"></span>
-            <span class="demo-avail-text">Open to Staff &amp; Principal roles</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="component-block">
-        <p class="component-label">Timeline Entry</p>
-        <div class="demo-tl">
-          <div class="demo-tl-header">
-            <span class="demo-tl-company">Matillion</span>
-            <span class="demo-tl-dates">2023 – 2025</span>
-          </div>
-          <p class="demo-tl-meta">Group Product Designer · B2B SaaS</p>
-          <a class="demo-proj-link" href="#">From VM to SaaS</a>
-          <span class="demo-proj-locked">AI Copilot</span>
-        </div>
-      </div>
-
-      <div class="component-block">
-        <p class="component-label">Writing Entry</p>
-        <div class="demo-writing">
-          <div class="demo-writing-entry">
-            <span class="demo-w-year">2024</span>
-            <span class="demo-w-title">Tall, dark &amp; slightly rounded</span>
-          </div>
-          <div class="demo-writing-entry">
-            <span class="demo-w-year">2023</span>
-            <span class="demo-w-title">Zencargo and the art of motorcycle maintenance</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- CASE STUDY BLOCKS -->
-  <div class="ds-section">
-    <h2 class="ds-section-title">Case study blocks.</h2>
-    <p class="ds-desc" style="margin-bottom:32px;">Corners are 4px. Summary, callout, note and image blocks break the text column by 40px each side (16px on phones) while their text stays on the column. Labels are sentence case with a full stop.</p>
-    <div class="component-grid">
-      <div class="component-block">
-        <p class="component-label">Summary</p>
-        <div style="background:rgba(24,24,24,0.03);border-radius:4px;padding:20px 24px;">
-          <p style="font-size:24px;font-weight:600;letter-spacing:-0.8px;line-height:32px;margin-bottom:12px;">Too long, didn’t read.</p>
-          <p style="font-size:16px;font-weight:300;line-height:1.5;"><strong style="font-weight:600;">Bold lead sentence.</strong> Supporting sentence in light.</p>
-        </div>
-      </div>
-      <div class="component-block">
-        <p class="component-label">Callout</p>
-        <div style="background:rgba(24,24,24,0.03);border-radius:4px;padding:20px 24px;">
-          <p style="font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.65;margin-bottom:4px;">Outcome.</p>
-          <p style="font-size:13px;color:var(--ink-2);line-height:1.65;">What the decision changed, in one or two sentences.</p>
-        </div>
-      </div>
-      <div class="component-block">
-        <p class="component-label">Image placeholder</p>
-        <div class="cs-ph-demo"><span>Planned image. What it shows goes here.</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- RULES -->
-  <div class="ds-section" style="border-bottom:none;">
-    <h2 class="ds-section-title">Dividers, used sparingly.</h2>
-    <div class="rule-usage">
-      <div class="rule-item">
-        <div class="demo-rule"></div>
-        <p class="rule-label">Structural</p>
-        <p class="rule-note">Nav bottom, footer top. Marks the boundary between chrome and content.</p>
-      </div>
-      <div class="rule-item">
-        <div class="demo-rule"></div>
-        <p class="rule-label">Between entries</p>
-        <p class="rule-note">Separates timeline employers and project rows within a company. Applied only between siblings.</p>
-      </div>
-      <div class="rule-item">
-        <div class="demo-rule"></div>
-        <p class="rule-label">Content lists</p>
-        <p class="rule-note">Writing entries use top and bottom borders to frame the list as a unit.</p>
-      </div>
-    </div>
-  </div>
-
-<!-- footer -->
   <footer class="site-footer">
-    <p class="footer-name">Adam Males.</p>
+    <p class="footer-name">Adam Males<span class="stop">.</span></p>
     <ul class="footer-links">
-      <li><a href="resume.html">Resume</a></li>
-      <li><a href="mailto:adammales@me.com">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/adam-males" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a class="arrow-link" href="resume.html"><span class="arrow-link-label">Resume</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="mailto:adammales@me.com"><span class="arrow-link-label">Email</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="https://www.linkedin.com/in/adam-males" target="_blank" rel="noopener"><span class="arrow-link-label">LinkedIn</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
     </ul>
   </footer>
-<!-- /footer -->
 </body>
 </html>
