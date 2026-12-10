@@ -14,633 +14,498 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css?v=2" />
+  <style>
+    :root { --mono: var(--font); --gap: 20px; --ease: cubic-bezier(.7, 0, .2, 1); }
+    /* 12 column grid, 20px gutters. Fixed width spans use --col, which only resolves against the content column. */
+    .cs-intro, .cs-body { --col: calc((100% - 11 * var(--gap)) / 12); }
+
+    /* header panel: contrast surface like the homepage hero, title sits at the bottom */
+    .cs-hero { min-height: 70svh; display: flex; flex-direction: column; background: var(--hero-bg); color: var(--hero-ink); padding-bottom: 40px; }
+    .cs-hero .cs-nav { width: 100%; padding-top: 24px; }
+    .cs-hero .cs-header { width: 100%; margin-top: auto; }
+    .cs-hero a:hover { background: var(--hero-ink); color: var(--hero-bg); }
+    .cs-hero .cs-eyebrow { color: inherit; }
+    .cs-hero .cs-title { font-size: clamp(52px, 10.3vw, 148px); line-height: 1.05; letter-spacing: -0.05em; }
+    .cs-title .stop { letter-spacing: 0; }
+    .cs-hero ::selection { background: var(--hero-ink); color: var(--hero-bg); }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .cs-hero { animation: hero-away linear both; animation-timeline: view(); animation-range: exit 0% exit 50%; transform-origin: center center; }
+      }
+    }
+    .cs-hero-fig { margin-top: 96px; aspect-ratio: 1120 / 860; overflow: hidden; border-radius: 24px; background: var(--mat); padding: 64px 26px 0; }
+    .cs-hero-fig img { width: 100%; height: auto; }
+    .cs-intro .cs-tldr { margin-top: 96px; max-width: calc(var(--col) * 9 + var(--gap) * 8); }
+    /* Case study blocks for the context led template, not yet in site.css. */
+
+    .cs-lead { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; max-width: 46rem; margin-bottom: 40px; }
+    .cs-label { font-family: var(--mono); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+    .cs-row-title { font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.12; letter-spacing: -0.025em; }
+    .cs-row-text { font-size: 16px; line-height: 1.5; color: var(--ink-2); margin-top: 6px; }
+
+    /* split index: heading and lead left, ruled rows right, like the home page lists */
+    .cs-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; margin: 0 0 40px; }
+    .cs-split > :first-child { grid-column: 1 / span 5; padding-right: var(--gap); }
+    .cs-split > :last-child { grid-column: 6 / span 7; }
+    .cs-split .cs-section-label { margin: 0; }
+    .cs-section-label, .cs-tldr-label { font-size: clamp(40px, 5.6vw, 64px); line-height: 1; letter-spacing: -0.045em; }
+    .cs-section-label .stop, .cs-tldr-label .stop { letter-spacing: 0; }
+    /* sections are separated by space, not rules */
+    .cs-body > .cs-section + .cs-section { padding-top: 160px; }
+    .cs-body::before { border-top: 0; margin-top: 104px; }
+    .cs-split-side { position: sticky; top: 32px; }
+    .cs-split-lead { font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; margin-top: 20px; max-width: 26rem; }
+    .cs-index { list-style: none; border-top: 2px solid var(--line); display: grid; grid-template-columns: subgrid; }
+    .cs-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 0; padding: 22px 0; border-bottom: 1px solid var(--hair); }
+    .cs-row > * { grid-column: 3 / -1; }
+    .cs-row > .cs-label { grid-column: 1 / span 2; grid-row: span 2; padding-top: 5px; }
+    .cs-index.is-plain .cs-row > * { grid-column: 1 / -1; }
+
+    /* ledger: each goal read against a constraint */
+    .cs-ledger { margin: 0 0 40px; }
+    .cs-ledger-head, .cs-ledger-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+    .cs-ledger-head { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .cs-ledger-head p { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+    .cs-ledger-row { padding: 22px 0; border-bottom: 1px solid var(--hair); }
+    .cs-ledger-row .cs-label { margin-bottom: 6px; }
+    .cs-k { display: none; }
+
+    .cs-row-list { list-style: none; margin-top: 8px; }
+    .cs-row-list li { font-size: 16px; line-height: 1.5; color: var(--ink-2); padding: 2px 0; }
+    .cs-split-side .cs-label { margin-top: 20px; max-width: 22rem; }
+
+    /* tiles: tinted cards for the meta strip and impact numbers */
+    .cs-meta { gap: var(--gap); background: none; padding-top: 0; }
+    .meta-item { background: var(--mat); border-radius: 20px; padding: 22px 24px 24px; min-height: 176px; display: flex; flex-direction: column; }
+    .meta-item .meta-value { margin-top: auto; padding-top: 32px; color: var(--ink); }
+    /* accent hover on the meta and impact cards */
+    .meta-item, .cs-stat { --ease: cubic-bezier(.7, 0, .2, 1); transition: background-color .45s var(--ease); }
+    .meta-item > *, .cs-stat > * { transition: color .45s var(--ease); }
+    .meta-item:hover, .cs-stat:hover { background: var(--accent); }
+    .meta-item:hover > *, .cs-stat:hover > * { color: #fff; }
+    @media (prefers-reduced-motion: reduce) { .meta-item, .cs-stat, .meta-item > *, .cs-stat > * { transition: none; } }
+    /* decision: a contrast card, question left, options right, the rejected option faded */
+    .cs-decision { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gap); margin: 40px 0 28px; padding: clamp(28px, 4vw, 48px); border-radius: 24px; background: var(--hero-bg); color: var(--hero-ink); }
+    .cs-decision > .cs-label, .cs-decision > .cs-dq { grid-column: 1 / span 5; }
+    .cs-decision > .cs-label { color: inherit; opacity: 0.6; }
+    .cs-decision ::selection { background: var(--hero-ink); color: var(--hero-bg); }
+    .cs-dq { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 4.2vw, 56px); line-height: 1; letter-spacing: -0.045em; margin-top: 8px; text-wrap: balance; }
+    .cs-dq .stop { letter-spacing: 0; }
+    .cs-dopts { grid-column: 7 / -1; grid-row: 1 / span 2; list-style: none; display: grid; gap: 32px; align-content: start; }
+    .cs-dopt .cs-row-title { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.08; letter-spacing: -0.03em; margin-top: 8px; }
+    .cs-dopt .cs-row-text { font-size: 17px; color: color-mix(in srgb, currentColor 72%, transparent); }
+    .cs-dopt.is-out { color: color-mix(in srgb, var(--hero-ink) 38%, transparent); }
+    .cs-pick { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; color: inherit; opacity: 0.75; }
+    .cs-pick::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; box-sizing: border-box; }
+    .cs-pick.is-chosen { opacity: 1; }
+    .cs-pick.is-chosen::before { border: 0; background: var(--accent); }
+
+    /* roadblock: proposal, pushback, resolution */
+    .cs-cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin: 0 0 28px; }
+    .cs-col .cs-label { padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+    .cs-col:nth-child(2) .cs-label { color: var(--ink); font-weight: 500; }
+    .cs-col ul { list-style: none; }
+    .cs-col li { padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: 16px; line-height: 1.5; }
+
+    /* impact numbers */
+    .cs-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0 0 40px; }
+    .cs-stat { background: var(--mat); border-radius: 20px; padding: 22px 24px 24px; min-height: 220px; display: flex; flex-direction: column; }
+    .cs-stat-num { font-family: var(--display); font-size: clamp(40px, 5vw, 64px); line-height: 1; font-weight: 800; letter-spacing: -0.05em; }
+    .cs-stat-text { font-size: 16px; line-height: 1.45; color: var(--ink-2); margin-top: auto; padding-top: 32px; }
+
+    .cs-quote { max-width: 46rem; margin: 0 0 40px; padding-left: 20px; border-left: 2px solid var(--line); }
+    .cs-quote p { font-size: 22px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; }
+    .cs-quote cite { display: block; font-style: normal; font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-top: 12px; }
+
+    /* tinted mat behind cards and images */
+    :root { --mat: #E7E6E0; }
+    :root[data-theme="dark"] { --mat: #1C1C1A; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mat: #1C1C1A; } }
+
+    /* next phase: two labelled steps, each a large shot then detail crops */
+    .cs-concept { margin: -24px 0 0; }
+    .cs-step { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: 120px; }
+    .cs-concept + .cs-step { margin-top: 72px; }
+    .cs-step-num { grid-column: 1 / -1; justify-self: start; font-size: 14px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 999px; padding: 4px 12px; }
+    .cs-step-title { grid-column: 1 / span 6; font-family: var(--display); font-weight: 800; font-size: clamp(32px, 4vw, 48px); line-height: 1.02; letter-spacing: -0.04em; margin-top: 16px; }
+    .cs-step-title .stop { letter-spacing: 0; }
+    .cs-step-text { grid-column: 7 / -1; align-self: end; font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+
+    /* explorable screen: the full screen held in place, numbered areas open a zoomed view */
+    .cs-explore { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; margin-top: 48px; }
+    .cs-shot { grid-column: 1 / span 7; position: sticky; top: 24px; background: var(--mat); border-radius: 24px; padding: 28px; }
+    .cs-shot-frame { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,.14); }
+    .cs-shot-frame > img { display: block; width: 100%; height: auto; }
+    .cs-explore-side { grid-column: 8 / -1; }
+    .cs-explore-side h4 { font-size: 19px; line-height: 1.5; font-weight: 400; }
+    .cs-explore-block { margin-top: 28px; }
+    .cs-explore-block > p:not(.cs-label) { font-size: 16px; line-height: 1.5; color: var(--ink-2); margin-top: 8px; }
+    .cs-explore-block ol { list-style: none; margin-top: 8px; }
+    .cs-explore-block ol li { font-size: 16px; line-height: 1.5; color: var(--ink-2); padding: 8px 0; border-bottom: 1px solid var(--hair); }
+    .cs-explore-block ol li strong { color: var(--ink); }
+    .cs-areas { list-style: none; margin-top: 8px; border-top: 2px solid var(--line); }
+    .cs-areas > li { border-bottom: 1px solid var(--hair); }
+    .cs-areas button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 28px 1fr 20px; gap: 12px; align-items: baseline; width: 100%; padding: 16px 0; transition: color .4s var(--ease); }
+    .cs-areas button:hover, .cs-areas button:focus-visible { color: var(--accent); }
+    .cs-areas button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .cs-area-title { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.15; letter-spacing: -0.025em; }
+    .cs-area-go { color: var(--ink-2); }
+    .cs-area-body { display: none; }
+    .cs-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; transform: translateY(3px); }
+    .cs-hs { position: absolute; padding: 0; cursor: pointer; border: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 10px; background: transparent; transition: border-color .4s var(--ease), background-color .4s var(--ease); }
+    .cs-hs:hover, .cs-hs:focus-visible, .cs-hs.is-on { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); outline: none; }
+    .cs-hs .cs-n { position: absolute; top: -14px; left: -14px; width: 28px; height: 28px; font-size: 13px; transform: none; box-shadow: 0 0 0 4px var(--mat); }
+    .cs-hs .cs-n::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); z-index: -1; animation: cs-beacon 2.4s var(--ease) infinite; }
+    .cs-hs.is-pin-end .cs-n { left: auto; right: -14px; top: 50%; margin-top: -14px; }
+    @keyframes cs-beacon { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(2.2); opacity: 0; } }
+
+    dialog.cs-zoom { border: 0; padding: 0; margin: auto; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); border-radius: 24px; background: var(--bg); color: var(--ink); overflow: auto; opacity: 0; transform: translateY(16px) scale(.97); transition: opacity .45s var(--ease), transform .45s var(--ease), overlay .45s allow-discrete, display .45s allow-discrete; }
+    dialog.cs-zoom[open] { opacity: 1; transform: none; }
+    @starting-style { dialog.cs-zoom[open] { opacity: 0; transform: translateY(16px) scale(.97); } }
+    dialog.cs-zoom::backdrop { background: rgba(10,10,10,0); transition: background-color .45s var(--ease), overlay .45s allow-discrete, display .45s allow-discrete; }
+    dialog.cs-zoom[open]::backdrop { background: rgba(10,10,10,.72); }
+    @starting-style { dialog.cs-zoom[open]::backdrop { background: rgba(10,10,10,0); } }
+    .cs-zoom-img { background: var(--mat); padding: 40px; display: flex; justify-content: center; }
+    .cs-zoom-img img { display: block; max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.14); }
+    .cs-zoom-body { padding: 28px 40px 28px; }
+    .cs-zoom-title { font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1.1; letter-spacing: -0.03em; margin-top: 6px; }
+    .cs-zoom-copy { margin-top: 12px; max-width: 40rem; }
+    .cs-zoom-copy p { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+    .cs-zoom-copy p + p { margin-top: 12px; }
+    .cs-zoom-copy strong { color: var(--ink); }
+    .cs-zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 40px 32px; }
+    .cs-zoom-bar button { font: inherit; font-size: 15px; border: 1px solid var(--hair); background: none; color: var(--ink); border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: background-color .4s var(--ease), color .4s var(--ease); }
+    .cs-zoom-bar button:hover { background: var(--ink); color: var(--bg); }
+    .cs-zoom-count { font-size: 14px; color: var(--ink-2); }
+    @media (prefers-reduced-motion: reduce) { .cs-hs .cs-n::after { animation: none; } dialog.cs-zoom, dialog.cs-zoom::backdrop { transition: none; } }
+
+    /* decision cards: supporting note and figures */
+    .cs-dnote { grid-column: 7 / -1; margin-top: 32px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-size: 17px; line-height: 1.55; }
+    .cs-decision > .cs-figure { grid-column: 1 / -1; margin: 48px 0 0; }
+    .cs-decision > .cs-figure img { border: 0; border-radius: 8px; }
+    .cs-decision > .cs-figure figcaption { color: inherit; opacity: 0.7; }
+
+    @media (max-width: 900px) {
+      .cs-stats { grid-template-columns: 1fr 1fr; }
+      .cs-shot, .cs-explore-side { grid-column: 1 / -1; position: static; }
+      .cs-shot { padding: 16px; border-radius: 16px; }
+      .cs-explore-side { margin-top: 32px; }
+      .cs-hs .cs-n { width: 20px; height: 20px; font-size: 11px; top: 4px; left: 4px; box-shadow: none; }
+      .cs-hs.is-pin-end .cs-n { left: auto; right: 4px; top: 50%; margin-top: -10px; }
+      .cs-zoom-img { padding: 16px; }
+      .cs-zoom-body, .cs-zoom-bar { padding-left: 20px; padding-right: 20px; }
+      .cs-zoom-count { display: none; }
+      .cs-zoom-bar button { white-space: nowrap; padding: 8px 14px; }
+    }
+    @media (max-width: 720px) {
+      .cs-step { margin-top: 88px; }
+      .cs-step-title, .cs-step-text, .cs-dnote { grid-column: 1 / -1; }
+      .cs-step-text { margin-top: 12px; }
+      .cs-decision > .cs-figure { margin-top: 32px; }
+      .cs-cols3 { grid-template-columns: 1fr; gap: 28px; }
+      .cs-split { grid-template-columns: 1fr; gap: 28px; }
+      .cs-split > :first-child, .cs-split > :last-child { grid-column: 1 / -1; padding-right: 0; }
+      .cs-split-side { position: static; }
+      .cs-index { display: block; }
+      .cs-row { grid-template-columns: 1fr; }
+      .cs-row > *, .cs-row > .cs-label { grid-column: 1 / -1; }
+      .cs-row > .cs-label { grid-row: auto; padding: 0 0 4px; }
+      .cs-ledger-head { display: none; }
+      .cs-ledger-row { grid-template-columns: 1fr; gap: 20px; }
+      .cs-k { display: inline; }
+      .meta-item, .cs-stat { min-height: 0; }
+      .meta-item .meta-value, .cs-stat-text { padding-top: 16px; }
+      .cs-decision { border-radius: 16px; }
+      .cs-decision > .cs-label, .cs-decision > .cs-dq, .cs-dopts { grid-column: 1 / -1; grid-row: auto; }
+      .cs-dopts { margin-top: 28px; gap: 24px; }
+      .cs-body > .cs-section + .cs-section { padding-top: 96px; }
+      .cs-hero-fig { margin-top: 48px; border-radius: 16px; padding: 24px 12px 0; }
+      .cs-intro .cs-tldr { margin-top: 64px; max-width: none; }
+    }
+  </style>
 </head>
 <body>
 
-  <nav class="cs-nav">
-    <a class="cs-back" href="/">← Back</a>
-  </nav>
+  <div class="cs-hero">
+    <nav class="cs-nav">
+      <a class="cs-back" href="/">← Back</a>
+    </nav>
+    <header class="cs-header">
+      <p class="cs-eyebrow">Algolia <span class="stop">·</span> 2025 <span class="stop">·</span> Design lead</p>
+      <h1 class="cs-title">AI docs search<span class="stop">.</span></h1>
+    </header>
+  </div>
 
-  <header class="cs-header">
-    <p class="cs-eyebrow"><a href="https://www.algolia.com" target="_blank" rel="noopener">Algolia</a> <span class="sep">·</span> 2025 <span class="sep">·</span> Design lead <span class="sep">·</span> Ask AI inside <a href="https://docsearch.algolia.com" target="_blank" rel="noopener">DocSearch</a></p>
-    <h1 class="cs-title">AI documentation search<span class="stop">.</span></h1>
+  <div class="cs-header cs-intro">
+    <figure class="cs-hero-fig">
+      <img src="assets/askai/askai-hero@3x.png" alt="The Ask AI assistant page, with performance insights, the prompt summary and feedback charts." width="1068" height="805" />
+    </figure>
     <section class="cs-tldr" aria-label="Summary">
-  <h2 class="cs-tldr-label">Too long, didn’t read<span class="stop">.</span></h2>
-  <p class="cs-tldr-item"><strong>Ask AI is the assistant inside DocSearch, Algolia's search for documentation sites.</strong> It answers a reader's question from the docs instead of listing pages. The teams who run those docs set it up.</p>
-  <p class="cs-tldr-item"><strong>The fast path was a thin setup split between code and the dashboard. I argued for a guided one inside the product.</strong></p>
-  <p class="cs-tldr-item"><strong>In the first 30 days, 86 people completed the guided setup and no support tickets were tied to configuration errors.</strong> Other designers took up the onboarding model and it shaped onboarding in Agent Studio.</p>
-  <p class="cs-tldr-item"><strong>Ask AI is live today.</strong> See it at <a href="https://www.algolia.com/products/ai/ask-ai" target="_blank" rel="noopener">algolia.com</a>.</p>
-</section>
-    <h2 class="cs-section-label">Introduction<span class="stop">.</span></h2>
-<p class="cs-overview">DocSearch has always been a developer product. Teams set it up almost entirely in code. The Algolia dashboard offered only a very basic interface for it.</p>
-<br>
-<p class="cs-overview">Ask AI changed what DocSearch asked of the people running it. An assistant needs a model, an API key, a prompt and a list of the sites it is allowed to answer on. None of that had a home in the product yet.</p>
-<br>
-<p class="cs-overview">It also arrived as AI features were quickly becoming table stakes. Senior leadership wanted it out fast. The quickest route was a minimal setup, with some configuration in the dashboard and the rest pushed into code.</p>
-<br>
-<p class="cs-overview"><strong>This was not just interface design.</strong> It was a decision about how Ask AI should work, who it could realistically serve and how much burden the product placed on the people setting it up.</p>
-  </header>
+      <h2 class="cs-tldr-label">Too long, didn’t read<span class="stop">.</span></h2>
+      <p class="cs-tldr-item"><strong>Ask AI was the assistant inside DocSearch, Algolia's open source search for technical documentation.</strong> DocSearch serves the vast majority of documentation sites on the web and invented Cmd + K as the shortcut to search. Ask AI answered a reader's question from the docs instead of listing pages.</p>
+      <p class="cs-tldr-item"><strong>The business wanted a fast setup, split between code and the dashboard. I proposed guided steps inside the product, so anyone running a docs site could set it up.</strong></p>
+      <p class="cs-tldr-item"><strong>In the first 30 days, 86 people completed setup and no support tickets were tied to configuration errors.</strong></p>
+      <p class="cs-tldr-item"><strong>Ask AI is now part of Agent Studio, Algolia's platform for AI agents.</strong> The guided setup is now how people create every agentic experience in Algolia.</p>
+    </section>
+  </div>
 
   <div class="cs-meta">
-    <div class="meta-item">
-  <p class="meta-label">My role.</p>
-  <p class="meta-value">Design lead</p>
-</div>
-<div class="meta-item">
-  <p class="meta-label">Scope.</p>
-  <p class="meta-value">Onboarding model<br>Setup flow design<br>Analytics presentation<br>Stakeholder influence</p>
-</div>
-<div class="meta-item">
-  <p class="meta-label">Influenced.</p>
-  <p class="meta-value">Product direction<br>Scope decisions<br>Onboarding patterns<br>Agent Studio onboarding</p>
-</div>
-<div class="meta-item">
-  <p class="meta-label">Outcome.</p>
-  <p class="meta-value">86 completed setups in 30 days<br>Zero configuration support tickets</p>
-</div>
+    <div class="meta-item"><p class="meta-label">My role.</p><p class="meta-value">Design lead</p></div>
+    <div class="meta-item"><p class="meta-label">Team.</p><p class="meta-value">Product manager<br>Engineering manager and engineers</p></div>
+    <div class="meta-item"><p class="meta-label">Scope.</p><p class="meta-value">Onboarding model<br>Setup flow<br>Analytics presentation</p></div>
+    <div class="meta-item"><p class="meta-label">Outcome.</p><p class="meta-value">86 completed setups in 30 days<br>Zero configuration tickets</p></div>
   </div>
 
   <div class="cs-body">
 
     <div class="cs-section">
-<h2 class="cs-section-label">The fast path and what shipped<span class="stop">.</span></h2>
-<p class="cs-p"><strong>Ask AI was brand new, so there was no old version to compare against.</strong> The real comparison is between the fast path the team planned and what shipped.</p>
-<div class="cs-ba">
-  <div class="cs-ba-col">
-    <p class="cs-ba-label">The fast path.</p>
-    <ul class="cs-list">
-      <li>"What is the fastest way to expose this feature?"</li>
-      <li>Setup split between code and the dashboard</li>
-      <li>A minimal interface that exposed the capability</li>
-      <li>The assistant and its analytics on separate surfaces</li>
-    </ul>
-  </div>
-  <div class="cs-ba-col">
-    <p class="cs-ba-label">What shipped.</p>
-    <ul class="cs-list">
-      <li>"What is the clearest way to help someone configure this successfully inside the product?"</li>
-      <li>Every setup step completed inside the dashboard</li>
-      <li>A guided flow with one decision per step and opinionated defaults</li>
-      <li>The assistant and its analytics on one page</li>
-    </ul>
-  </div>
-</div>
-</div>
-
-<hr class="cs-divider">
-
-<div class="cs-section">
-<h2 class="cs-section-label">Getting started<span class="stop">.</span></h2>
-<p class="cs-p"><strong>Before any flows, I ran a kick off so the whole team was talking the same language.</strong> Together we agreed what was required, how it would work and what to call each part.</p>
-<p class="cs-p"><strong>Two terms carried most of the model.</strong> A configuration holds the model settings, such as the provider, the API key and the token limit. A prompt tells the assistant how to answer. We agreed how the two relate. Neither can exist without the other. One configuration can hold several prompts. Deleting a configuration deletes its prompts too.</p>
-<figure class="cs-figure">
-  <div class="cs-fig-wide"><svg xmlns="http://www.w3.org/2000/svg" id="fig-askai-rules" viewBox="0 0 1159 502" width="1159" height="502" role="img" aria-labelledby="fig-askai-rules-t fig-askai-rules-d">
-  <title id="fig-askai-rules-t">How configurations and prompts relate</title>
-  <desc id="fig-askai-rules-d">Four rules agreed at the kick off. A config cannot exist without a prompt. A prompt cannot exist without a config. A config can contain multiple prompts. If a config is deleted its prompts are deleted too.</desc>
-  <style>#fig-askai-rules text { font-family: "Onest", "Helvetica Neue", Arial, sans-serif; }</style>
-  <rect width="1159" height="502" fill="#F4F4F0"/>
-  <text x="109" y="95" font-size="30" font-weight="400" fill="#181818" text-anchor="end">A</text>
-  <rect x="127" y="50" width="119" height="69" fill="#FFFFFF" stroke="#181818" stroke-width="1.6"/>
-  <text x="186" y="93" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Config</text>
-  <text x="264" y="95" font-size="30" font-weight="400" fill="#181818" text-anchor="start">cannot exist without a</text>
-  <rect x="614" y="50" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="674" y="93" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <text x="109" y="206" font-size="30" font-weight="400" fill="#181818" text-anchor="end">A</text>
-  <rect x="127" y="161" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="186" y="204" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <text x="264" y="206" font-size="30" font-weight="400" fill="#181818" text-anchor="start">cannot exist without a</text>
-  <rect x="614" y="161" width="119" height="69" fill="#FFFFFF" stroke="#181818" stroke-width="1.6"/>
-  <text x="674" y="204" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Config</text>
-  <text x="109" y="317" font-size="30" font-weight="400" fill="#181818" text-anchor="end">A</text>
-  <rect x="127" y="272" width="119" height="69" fill="#FFFFFF" stroke="#181818" stroke-width="1.6"/>
-  <text x="186" y="315" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Config</text>
-  <text x="264" y="317" font-size="30" font-weight="400" fill="#181818" text-anchor="start">can contain multiple</text>
-  <rect x="614" y="272" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="674" y="315" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <rect x="744" y="272" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="804" y="315" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <rect x="874" y="272" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="933" y="315" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <text x="109" y="428" font-size="30" font-weight="400" fill="#181818" text-anchor="end">If a</text>
-  <rect x="127" y="383" width="119" height="69" fill="#FFFFFF" stroke="#181818" stroke-width="1.6"/>
-  <text x="186" y="426" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Config</text>
-  <text x="264" y="428" font-size="30" font-weight="400" fill="#181818" text-anchor="start">is deleted, its</text>
-  <rect x="614" y="383" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="674" y="426" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <rect x="744" y="383" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="804" y="426" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <rect x="874" y="383" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="933" y="426" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <text x="1011" y="428" font-size="30" font-weight="400" fill="#181818" text-anchor="start">go too</text>
-</svg>
-</div><div class="cs-fig-narrow"><svg xmlns="http://www.w3.org/2000/svg" id="fig-askai-rules-v" viewBox="0 0 640 822" width="640" height="822" role="img" aria-labelledby="fig-askai-rules-v-t fig-askai-rules-v-d">
-  <title id="fig-askai-rules-v-t">How configurations and prompts relate</title>
-  <desc id="fig-askai-rules-v-d">Four rules agreed at the kick off. A config cannot exist without a prompt. A prompt cannot exist without a config. A config can contain multiple prompts. If a config is deleted its prompts are deleted too.</desc>
-  <style>#fig-askai-rules-v text { font-family: "Onest", "Helvetica Neue", Arial, sans-serif; }</style>
-  <rect width="640" height="822" fill="#F4F4F0"/>
-  <text x="36" y="81" font-size="30" font-weight="400" fill="#181818" text-anchor="start">A</text>
-  <rect x="69" y="36" width="119" height="69" fill="#FFFFFF" stroke="#181818" stroke-width="1.6"/>
-  <text x="128" y="79" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Config</text>
-  <text x="199" y="81" font-size="30" font-weight="400" fill="#181818" text-anchor="start">cannot exist without a</text>
-  <rect x="72" y="123" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="132" y="166" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <text x="36" y="279" font-size="30" font-weight="400" fill="#181818" text-anchor="start">A</text>
-  <rect x="69" y="234" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="128" y="277" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <text x="199" y="279" font-size="30" font-weight="400" fill="#181818" text-anchor="start">cannot exist without a</text>
-  <rect x="72" y="321" width="119" height="69" fill="#FFFFFF" stroke="#181818" stroke-width="1.6"/>
-  <text x="132" y="364" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Config</text>
-  <text x="36" y="477" font-size="30" font-weight="400" fill="#181818" text-anchor="start">A</text>
-  <rect x="69" y="432" width="119" height="69" fill="#FFFFFF" stroke="#181818" stroke-width="1.6"/>
-  <text x="128" y="475" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Config</text>
-  <text x="199" y="477" font-size="30" font-weight="400" fill="#181818" text-anchor="start">can contain multiple</text>
-  <rect x="72" y="519" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="132" y="562" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <rect x="202" y="519" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="261" y="562" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <rect x="332" y="519" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="391" y="562" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <text x="36" y="675" font-size="30" font-weight="400" fill="#181818" text-anchor="start">If a</text>
-  <rect x="113" y="630" width="119" height="69" fill="#FFFFFF" stroke="#181818" stroke-width="1.6"/>
-  <text x="172" y="673" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Config</text>
-  <text x="243" y="675" font-size="30" font-weight="400" fill="#181818" text-anchor="start">is deleted, its</text>
-  <rect x="72" y="717" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="132" y="760" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <rect x="202" y="717" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="261" y="760" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <rect x="332" y="717" width="119" height="69" fill="#EAEAE6" stroke="#EAEAE6" stroke-width="1.6"/>
-  <text x="391" y="760" font-size="24.0" font-weight="600" fill="#181818" text-anchor="middle">Prompt</text>
-  <text x="462" y="762" font-size="30" font-weight="400" fill="#181818" text-anchor="start">go too</text>
-</svg>
-</div>
-  <figcaption>The rules agreed at the kick off for how configurations and prompts relate. Each needs the other, a configuration can hold several prompts and deleting it deletes them. Redrawn from the kick off board.</figcaption>
-</figure>
-<p class="cs-p"><strong>Open questions went on the board.</strong> Should Ask AI connect to a specific domain? What happens about domain verification? Is the list a table of configurations or of prompts? Each one needed an answer before the flows could settle.</p>
-<figure class="cs-figure">
-  <div class="cs-fig-wide"><svg xmlns="http://www.w3.org/2000/svg" id="fig-askai-board" viewBox="0 0 1400 680" width="1400" height="680" role="img" aria-labelledby="fig-askai-board-t fig-askai-board-d">
-  <title id="fig-askai-board-t">The Ask AI kick off board</title>
-  <desc id="fig-askai-board-d">The kick off board laid over a blank Ask AI tab in the dashboard. Setup steps. Set up your AI credentials, set up a prompt, instructions for installation. Open questions. Do we connect this to a specific domain, what to do about domain verification, is this a table of prompts, is there a parent and child relationship between prompts and configurations. Proposals. Use a list of existing verified domains, a table of configurations, show the active prompt in the list, create, edit and delete for both configs and prompts.</desc>
-  <style>#fig-askai-board text { font-family: "Onest", "Helvetica Neue", Arial, sans-serif; }</style>
-  <rect width="1400" height="680" fill="#F4F4F0"/>
-  <rect x="40" y="90" width="1320" height="550" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <rect x="40" y="90" width="56" height="550" fill="#EAEAE6"/>
-  <rect x="96" y="90" width="150" height="550" fill="#F4F4F0"/>
-  <text x="276" y="150" font-size="24" font-weight="600" fill="#181818" text-anchor="start">Crawler</text>
-  <text x="276" y="188" font-size="15" font-weight="400" fill="#616161" text-anchor="start">Crawlers</text>
-  <text x="365" y="188" font-size="15" font-weight="400" fill="#616161" text-anchor="start">Domains</text>
-  <text x="446" y="188" font-size="15" font-weight="400" fill="#616161" text-anchor="start">External data</text>
-  <text x="572" y="188" font-size="15" font-weight="400" fill="#616161" text-anchor="start">Settings</text>
-  <text x="661" y="188" font-size="15" font-weight="600" fill="#181818" text-anchor="start">Ask AI</text>
-  <path d="M660.5999999999999,198 H711" stroke="#181818" stroke-width="2"/>
-  <path d="M246,212 H1360" stroke="#E0E0DE" stroke-width="1.6"/>
-  <rect x="40" y="34" width="24" height="24" fill="#181818"/>
-  <text x="74" y="52" font-size="17" font-weight="400" fill="#616161" text-anchor="start">Setup step</text>
-  <rect x="191" y="34" width="24" height="24" fill="#FFFFFF" stroke="#181818" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="225" y="52" font-size="17" font-weight="400" fill="#616161" text-anchor="start">Open question</text>
-  <rect x="368" y="34" width="24" height="24" fill="#EAEAE6"/>
-  <text x="402" y="52" font-size="17" font-weight="400" fill="#616161" text-anchor="start">Proposal</text>
-  <rect x="800" y="108" width="170" height="92" fill="#181818"/>
-  <text x="885" y="150" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Set up your AI</text>
-  <text x="885" y="171" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">credentials</text>
-  <rect x="985" y="108" width="170" height="92" fill="#181818"/>
-  <text x="1070" y="160" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Set up a prompt</text>
-  <rect x="1170" y="108" width="170" height="92" fill="#181818"/>
-  <text x="1255" y="139" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Instructions</text>
-  <text x="1255" y="160" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">for</text>
-  <text x="1255" y="181" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">installation</text>
-  <rect x="276" y="260" width="170" height="150" fill="#FFFFFF" stroke="#181818" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="361" y="320" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Do we connect</text>
-  <text x="361" y="341" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">this to a</text>
-  <text x="361" y="362" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">specific domain?</text>
-  <rect x="276" y="440" width="170" height="150" fill="#FFFFFF" stroke="#181818" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="361" y="500" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">What to do about</text>
-  <text x="361" y="521" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">domain</text>
-  <text x="361" y="542" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">verification?</text>
-  <rect x="461" y="350" width="170" height="150" fill="#EAEAE6"/>
-  <text x="546" y="410" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Use a list of</text>
-  <text x="546" y="431" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">existing verified</text>
-  <text x="546" y="452" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">domains</text>
-  <rect x="686" y="260" width="170" height="150" fill="#EAEAE6"/>
-  <text x="771" y="331" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Table of</text>
-  <text x="771" y="352" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">configurations</text>
-  <rect x="871" y="260" width="170" height="150" fill="#FFFFFF" stroke="#181818" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="956" y="331" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Is this a table</text>
-  <text x="956" y="352" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">of prompts?</text>
-  <rect x="1056" y="260" width="170" height="150" fill="#FFFFFF" stroke="#181818" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="1141" y="310" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Parent and child</text>
-  <text x="1141" y="331" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">relationship</text>
-  <text x="1141" y="352" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">between prompts</text>
-  <text x="1141" y="373" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">and configs?</text>
-  <rect x="686" y="440" width="170" height="150" fill="#EAEAE6"/>
-  <text x="771" y="500" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Show the active</text>
-  <text x="771" y="521" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">prompt in the</text>
-  <text x="771" y="542" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">list</text>
-  <rect x="1056" y="440" width="170" height="150" fill="#EAEAE6"/>
-  <text x="1141" y="500" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Create, edit and</text>
-  <text x="1141" y="521" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">delete for both</text>
-  <text x="1141" y="542" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">config and prompt</text>
-</svg>
-</div><div class="cs-fig-narrow"><svg xmlns="http://www.w3.org/2000/svg" id="fig-askai-board-v" viewBox="0 0 640 1257" width="640" height="1257" role="img" aria-labelledby="fig-askai-board-v-t fig-askai-board-v-d">
-  <title id="fig-askai-board-v-t">The Ask AI kick off board</title>
-  <desc id="fig-askai-board-v-d">The kick off board laid over a blank Ask AI tab in the dashboard. Setup steps. Set up your AI credentials, set up a prompt, instructions for installation. Open questions. Do we connect this to a specific domain, what to do about domain verification, is this a table of prompts, is there a parent and child relationship between prompts and configurations. Proposals. Use a list of existing verified domains, a table of configurations, show the active prompt in the list, create, edit and delete for both configs and prompts.</desc>
-  <style>#fig-askai-board-v text { font-family: "Onest", "Helvetica Neue", Arial, sans-serif; }</style>
-  <rect width="640" height="1257" fill="#F4F4F0"/>
-  <rect x="40" y="40" width="31" height="31" fill="#181818"/>
-  <text x="84" y="63" font-size="22" font-weight="400" fill="#616161" text-anchor="start">Setup step</text>
-  <rect x="40" y="88" width="31" height="31" fill="#FFFFFF" stroke="#181818" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="84" y="112" font-size="22" font-weight="400" fill="#616161" text-anchor="start">Open question</text>
-  <rect x="40" y="137" width="31" height="31" fill="#EAEAE6"/>
-  <text x="84" y="160" font-size="22" font-weight="400" fill="#616161" text-anchor="start">Proposal</text>
-  <text x="40" y="227" font-size="22" font-weight="600" fill="#181818" text-anchor="start">Setup steps</text>
-  <rect x="40" y="249" width="270" height="120" fill="#181818"/>
-  <text x="175" y="303" font-size="22" font-weight="600" fill="#FFFFFF" text-anchor="middle">Set up your AI</text>
-  <text x="175" y="331" font-size="22" font-weight="600" fill="#FFFFFF" text-anchor="middle">credentials</text>
-  <rect x="330" y="249" width="270" height="120" fill="#181818"/>
-  <text x="465" y="317" font-size="22" font-weight="600" fill="#FFFFFF" text-anchor="middle">Set up a prompt</text>
-  <rect x="40" y="389" width="270" height="120" fill="#181818"/>
-  <text x="175" y="443" font-size="22" font-weight="600" fill="#FFFFFF" text-anchor="middle">Instructions for</text>
-  <text x="175" y="471" font-size="22" font-weight="600" fill="#FFFFFF" text-anchor="middle">installation</text>
-  <text x="40" y="571" font-size="22" font-weight="600" fill="#181818" text-anchor="start">Open questions</text>
-  <rect x="40" y="593" width="270" height="120" fill="#FFFFFF" stroke="#181818" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="175" y="647" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">Do we connect this to</text>
-  <text x="175" y="675" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">a specific domain?</text>
-  <rect x="330" y="593" width="270" height="120" fill="#FFFFFF" stroke="#181818" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="465" y="647" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">What to do about</text>
-  <text x="465" y="675" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">domain verification?</text>
-  <rect x="40" y="733" width="270" height="120" fill="#FFFFFF" stroke="#181818" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="175" y="787" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">Is this a table of</text>
-  <text x="175" y="815" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">prompts?</text>
-  <rect x="330" y="733" width="270" height="120" fill="#FFFFFF" stroke="#181818" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="465" y="774" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">Parent and child</text>
-  <text x="465" y="801" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">relationship between</text>
-  <text x="465" y="828" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">prompts and configs?</text>
-  <text x="40" y="915" font-size="22" font-weight="600" fill="#181818" text-anchor="start">Proposals</text>
-  <rect x="40" y="937" width="270" height="120" fill="#EAEAE6"/>
-  <text x="175" y="978" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">Use a list of</text>
-  <text x="175" y="1005" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">existing verified</text>
-  <text x="175" y="1032" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">domains</text>
-  <rect x="330" y="937" width="270" height="120" fill="#EAEAE6"/>
-  <text x="465" y="991" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">Table of</text>
-  <text x="465" y="1019" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">configurations</text>
-  <rect x="40" y="1077" width="270" height="120" fill="#EAEAE6"/>
-  <text x="175" y="1131" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">Show the active</text>
-  <text x="175" y="1159" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">prompt in the list</text>
-  <rect x="330" y="1077" width="270" height="120" fill="#EAEAE6"/>
-  <text x="465" y="1118" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">Create, edit and</text>
-  <text x="465" y="1145" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">delete for both</text>
-  <text x="465" y="1172" font-size="22" font-weight="400" fill="#181818" text-anchor="middle">config and prompt</text>
-</svg>
-</div>
-  <figcaption>The kick off board, laid over a blank Ask AI tab in the dashboard. Setup steps, open questions and proposals, redrawn from the original notes.</figcaption>
-</figure>
-</div>
-
-<hr class="cs-divider">
-
-<div class="cs-section">
-<h2 class="cs-section-label">How I designed the setup<span class="stop">.</span></h2>
-<p class="cs-p"><strong>I reframed the work around the job the person setting up Ask AI was trying to do.</strong></p>
-<p class="cs-p"><strong>I tested three versions of the flow with three customer success managers.</strong> They are heavy users of the platform. There was no time to test with customers. The first two versions followed the system. Prompts and configurations were separate things to set up, each with its own branches. The third followed the job instead, with one path and three numbered steps. It tested best and shipped.</p>
-<figure class="cs-figure">
-  <a class="cs-figure-zoom" href="assets/askai/askai-flow-v1.svg" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" id="fig-askai-v1" viewBox="0 0 3496 1718" width="3496" height="1718" role="img" aria-labelledby="fig-askai-v1-t fig-askai-v1-d">
-  <title id="fig-askai-v1-t">The first proposed Ask AI setup flow</title>
-  <desc id="fig-askai-v1-d">A branching flow from the Ask AI tab. A check for existing prompts and configurations splits into a table view and an empty state, which fan out into separate paths to delete, view, edit and analyse prompts and configurations, a six step configuration form and two routes to create a prompt.</desc>
-  <style>#fig-askai-v1 text { font-family: "Onest", "Helvetica Neue", Arial, sans-serif; }</style>
-  <defs><marker id="fig-askai-v1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#616161"/></marker></defs>
-  <rect width="3496" height="1718" fill="#F4F4F0"/>
-  <path d="M246,1286 H294" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M492,1286 H517" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M709,1286 H724 V1064 H738" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <text x="732" y="1180" font-size="15" font-weight="600" fill="#525252">Yes</text>
-  <path d="M709,1286 H724 V1508 H738" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <text x="732" y="1402" font-size="15" font-weight="600" fill="#525252">No</text>
-  <path d="M936,1064 H972 V250 H1010" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M936,1064 H972 V710 H1010" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M936,1064 H972 V1108 H1010" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M936,1064 H972 V1312 H1010" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M936,1508 H972 V1108 H1010" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M936,1508 H1010" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1208,250 H1458" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1656,250 H1680 V180 H614 V1214" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1208,710 H1244 V552 H1458" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1208,710 H1244 V920 H1458" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1656,552 H1689 V398 H1720" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1656,552 H1689 V500 H1720" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1656,552 H1689 V604 H1720" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1656,920 H1689 V776 H1720" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1656,920 H1689 V868 H1720" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1656,920 H1689 V970 H1720" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1918,604 H1954 V690 H2040" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1918,776 H1954 V690 H2040" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1208,1108 H1289" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1441,1108 H1450 V1194 H1458" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1656,1194 H1716" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1914,1194 H1964" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M2162,1194 H2218" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M2416,1194 H2466" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M2664,1194 H2714" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M2912,1194 H2944" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M3142,1194 H3176 V1134 H3208" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M3142,1194 H3176 V1240 H3208" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1208,1312 H1244 V1412 H1289" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1208,1508 H1244 V1412 H1289" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1441,1412 H1458" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1656,1412 H1687 V1372 H1716" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1914,1372 H1964" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M2162,1372 H2218" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M2416,1372 H2998" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1656,1412 H1687 V1558 H1716" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M1914,1558 H1964" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M2162,1558 H2218" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M2416,1558 H2466" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M2664,1558 H2714" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <path d="M2912,1558 H2948 V1372 H2998" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-v1-a)"/>
-  <circle cx="188" cy="1286" r="58" fill="#181818"/>
-  <text x="188" y="1266" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Lands in</text>
-  <text x="188" y="1282" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Data</text>
-  <text x="188" y="1299" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">sources /</text>
-  <text x="188" y="1315" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Crawler</text>
-  <rect x="296" y="1259" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="394" y="1291" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Selects tab “Ask AI”</text>
-  <path d="M614,1216 L709,1286 L614,1356 L519,1286 Z" fill="#181818" stroke-linejoin="round"/>
-  <text x="614" y="1266" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Do prompts</text>
-  <text x="614" y="1282" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">and/or</text>
-  <text x="614" y="1299" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">configs</text>
-  <text x="614" y="1315" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">exist?</text>
-  <rect x="740" y="1032" width="196" height="64" fill="#EAEAE6"/>
-  <text x="838" y="1050" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Table view showing all</text>
-  <text x="838" y="1069" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">existing prompts &amp;</text>
-  <text x="838" y="1088" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">configurations</text>
-  <rect x="740" y="1476" width="196" height="64" fill="#EAEAE6"/>
-  <text x="838" y="1504" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Empty state pushing</text>
-  <text x="838" y="1523" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">prompt creation</text>
-  <rect x="1012" y="223" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1110" y="246" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Delete a prompt /</text>
-  <text x="1110" y="265" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">config</text>
-  <rect x="1460" y="218" width="196" height="64" fill="#EAEAE6"/>
-  <text x="1558" y="255" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Confirmation modal</text>
-  <rect x="1012" y="683" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1110" y="706" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Select an existing</text>
-  <text x="1110" y="725" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">prompt / config</text>
-  <rect x="1460" y="520" width="196" height="64" fill="#EAEAE6"/>
-  <text x="1558" y="557" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">View config</text>
-  <rect x="1460" y="888" width="196" height="64" fill="#EAEAE6"/>
-  <text x="1558" y="925" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">View prompt</text>
-  <rect x="1722" y="371" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1820" y="403" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Delete prompt</text>
-  <rect x="1722" y="473" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1820" y="505" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Edit prompt</text>
-  <rect x="1722" y="577" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1820" y="609" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">View analytics</text>
-  <rect x="1722" y="749" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1820" y="781" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">View analytics</text>
-  <rect x="1722" y="841" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1820" y="873" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Edit prompt</text>
-  <rect x="1722" y="943" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1820" y="975" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Delete prompt</text>
-  <rect x="2042" y="658" width="196" height="64" fill="#EAEAE6"/>
-  <text x="2140" y="695" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Analytics page</text>
-  <rect x="1012" y="1081" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1110" y="1104" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Create a new</text>
-  <text x="1110" y="1123" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">configuration</text>
-  <path d="M1366,1062 L1441,1108 L1366,1154 L1291,1108 Z" fill="#FFFFFF" stroke="#525252" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <text x="1366" y="1096" font-size="13" font-weight="400" fill="#181818" text-anchor="middle">Config</text>
-  <text x="1366" y="1113" font-size="13" font-weight="400" fill="#181818" text-anchor="middle">creation</text>
-  <text x="1366" y="1129" font-size="13" font-weight="400" fill="#181818" text-anchor="middle">flow</text>
-  <rect x="1460" y="1162" width="196" height="64" fill="#EAEAE6"/>
-  <text x="1558" y="1199" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Config creation form</text>
-  <rect x="1718" y="1167" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1816" y="1199" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Select provider</text>
-  <rect x="1966" y="1167" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="2064" y="1199" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Select model</text>
-  <rect x="2220" y="1167" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="2318" y="1199" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Add API keys</text>
-  <rect x="2468" y="1167" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="2566" y="1199" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Select region</text>
-  <rect x="2716" y="1167" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="2814" y="1199" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Set max token limit</text>
-  <rect x="2946" y="1167" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="3044" y="1199" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Name configuration</text>
-  <rect x="3210" y="1107" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="3308" y="1139" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Save</text>
-  <rect x="3210" y="1213" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="3308" y="1245" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Save &amp; Create prompt</text>
-  <rect x="1012" y="1285" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1110" y="1317" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Create a new prompt</text>
-  <rect x="1012" y="1481" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1110" y="1513" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Create a new prompt</text>
-  <path d="M1366,1366 L1441,1412 L1366,1458 L1291,1412 Z" fill="#FFFFFF" stroke="#525252" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <text x="1366" y="1400" font-size="13" font-weight="400" fill="#181818" text-anchor="middle">Prompt</text>
-  <text x="1366" y="1417" font-size="13" font-weight="400" fill="#181818" text-anchor="middle">creation</text>
-  <text x="1366" y="1433" font-size="13" font-weight="400" fill="#181818" text-anchor="middle">flow</text>
-  <rect x="1460" y="1380" width="196" height="64" fill="#EAEAE6"/>
-  <text x="1558" y="1417" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Prompt creation form</text>
-  <rect x="1718" y="1345" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1816" y="1377" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Select template prompt</text>
-  <rect x="1966" y="1345" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="2064" y="1377" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Prompt name</text>
-  <rect x="2220" y="1345" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="2318" y="1377" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Save</text>
-  <rect x="1718" y="1531" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1816" y="1563" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Create new prompt</text>
-  <rect x="1966" y="1531" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="2064" y="1563" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Prompt name</text>
-  <rect x="2220" y="1531" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="2318" y="1563" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Tone</text>
-  <rect x="2468" y="1531" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="2566" y="1563" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Instruction</text>
-  <rect x="2716" y="1531" width="196" height="54" rx="27" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="2814" y="1563" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">Save</text>
-  <rect x="3000" y="1340" width="196" height="64" fill="#EAEAE6"/>
-  <text x="3098" y="1368" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">How to implement</text>
-  <text x="3098" y="1387" font-size="15" font-weight="400" fill="#181818" text-anchor="middle">instructions</text>
-</svg>
-<span class="cs-figure-zoom-hint">Open full size</span></a>
-  <figcaption>The first flow followed the system. Prompts and configurations were separate objects, each with its own branches to create, view, edit and delete. Testing ruled it out, along with a second version that only reorganised the branches. Redrawn from the working board.</figcaption>
-</figure>
-<figure class="cs-figure">
-  <div class="cs-fig-wide"><svg xmlns="http://www.w3.org/2000/svg" id="fig-askai-shipped" viewBox="0 0 1595 310" width="1595" height="310" role="img" aria-labelledby="fig-askai-shipped-t fig-askai-shipped-d">
-  <title id="fig-askai-shipped-t">The guided Ask AI setup as built</title>
-  <desc id="fig-askai-shipped-d">One path from the Ask AI landing page through the terms of use and three numbered steps, add domains, configure the model and define the assistant behaviour from a template or from scratch, to the created assistant and its analytics.</desc>
-  <style>#fig-askai-shipped text { font-family: "Onest", "Helvetica Neue", Arial, sans-serif; }</style>
-  <defs><marker id="fig-askai-shipped-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#616161"/></marker></defs>
-  <rect width="1595" height="310" fill="#F4F4F0"/>
-  <path d="M193,155 H230" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
-  <path d="M388,155 H425" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
-  <path d="M583,155 H620" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
-  <path d="M778,155 H815" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
-  <path d="M973,155 H994 V90 H1013" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
-  <path d="M973,155 H994 V220 H1013" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
-  <path d="M1165,90 H1186 V155 H1205" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
-  <path d="M1165,220 H1186 V155 H1205" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
-  <path d="M1363,155 H1400" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
-  <rect x="37" y="107" width="156" height="96" fill="#EAEAE6"/>
-  <text x="115" y="150" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Ask AI landing</text>
-  <text x="115" y="172" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">page</text>
-  <rect x="232" y="107" width="156" height="96" fill="#EAEAE6"/>
-  <text x="310" y="161" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Terms of use</text>
-  <rect x="427" y="107" width="156" height="96" fill="#EAEAE6"/>
-  <text x="505" y="150" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Step 1 of 3.</text>
-  <text x="505" y="172" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Add domains</text>
-  <rect x="622" y="107" width="156" height="96" fill="#EAEAE6"/>
-  <text x="700" y="140" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Step 2 of 3.</text>
-  <text x="700" y="161" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Configure model</text>
-  <text x="700" y="182" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">and settings</text>
-  <rect x="817" y="107" width="156" height="96" fill="#EAEAE6"/>
-  <text x="895" y="129" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Step 3 of 3.</text>
-  <text x="895" y="150" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Define</text>
-  <text x="895" y="172" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">assistant</text>
-  <text x="895" y="193" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">behaviour</text>
-  <rect x="1015" y="62" width="150" height="56" rx="28" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1090" y="85" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Start with</text>
-  <text x="1090" y="107" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">template</text>
-  <rect x="1015" y="192" width="150" height="56" rx="28" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="1090" y="226" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Create new</text>
-  <rect x="1207" y="107" width="156" height="96" fill="#EAEAE6"/>
-  <text x="1285" y="140" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Assistant</text>
-  <text x="1285" y="161" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">created, next</text>
-  <text x="1285" y="182" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">step shown</text>
-  <rect x="1402" y="107" width="156" height="96" fill="#EAEAE6"/>
-  <text x="1480" y="150" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Assistant and</text>
-  <text x="1480" y="172" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">its analytics</text>
-</svg>
-</div><div class="cs-fig-narrow"><svg xmlns="http://www.w3.org/2000/svg" id="fig-askai-shipped-v" viewBox="0 0 400 1125" width="400" height="1125" role="img" aria-labelledby="fig-askai-shipped-v-t fig-askai-shipped-v-d">
-  <title id="fig-askai-shipped-v-t">The guided Ask AI setup as built</title>
-  <desc id="fig-askai-shipped-v-d">One path from the Ask AI landing page through the terms of use and three numbered steps, add domains, configure the model and define the assistant behaviour from a template or from scratch, to the created assistant and its analytics.</desc>
-  <style>#fig-askai-shipped-v text { font-family: "Onest", "Helvetica Neue", Arial, sans-serif; }</style>
-  <defs><marker id="fig-askai-shipped-v-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#616161"/></marker></defs>
-  <rect width="400" height="1125" fill="#F4F4F0"/>
-  <path d="M200,138 V175" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-v-a)"/>
-  <path d="M200,273 V310" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-v-a)"/>
-  <path d="M200,408 V445" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-v-a)"/>
-  <path d="M200,543 V580" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-v-a)"/>
-  <path d="M200,678 V708 H115 V735" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-v-a)"/>
-  <path d="M200,678 V708 H285 V735" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-v-a)"/>
-  <path d="M115,793 V822 H200 V850" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-v-a)"/>
-  <path d="M285,793 V822 H200 V850" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-v-a)"/>
-  <path d="M200,948 V985" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-v-a)"/>
-  <rect x="122" y="42" width="156" height="96" fill="#EAEAE6"/>
-  <text x="200" y="85" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Ask AI landing</text>
-  <text x="200" y="107" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">page</text>
-  <rect x="122" y="177" width="156" height="96" fill="#EAEAE6"/>
-  <text x="200" y="231" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Terms of use</text>
-  <rect x="122" y="312" width="156" height="96" fill="#EAEAE6"/>
-  <text x="200" y="355" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Step 1 of 3.</text>
-  <text x="200" y="377" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Add domains</text>
-  <rect x="122" y="447" width="156" height="96" fill="#EAEAE6"/>
-  <text x="200" y="480" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Step 2 of 3.</text>
-  <text x="200" y="501" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Configure model</text>
-  <text x="200" y="522" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">and settings</text>
-  <rect x="122" y="582" width="156" height="96" fill="#EAEAE6"/>
-  <text x="200" y="604" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Step 3 of 3.</text>
-  <text x="200" y="625" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Define</text>
-  <text x="200" y="647" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">assistant</text>
-  <text x="200" y="668" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">behaviour</text>
-  <rect x="40" y="737" width="150" height="56" rx="28" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="115" y="760" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Start with</text>
-  <text x="115" y="782" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">template</text>
-  <rect x="210" y="737" width="150" height="56" rx="28" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
-  <text x="285" y="771" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Create new</text>
-  <rect x="122" y="852" width="156" height="96" fill="#EAEAE6"/>
-  <text x="200" y="885" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Assistant</text>
-  <text x="200" y="906" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">created, next</text>
-  <text x="200" y="927" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">step shown</text>
-  <rect x="122" y="987" width="156" height="96" fill="#EAEAE6"/>
-  <text x="200" y="1030" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Assistant and</text>
-  <text x="200" y="1052" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">its analytics</text>
-</svg>
-</div>
-  <figcaption>The third version followed the job. One path and three numbered steps from the landing page to a working assistant. It tested best and shipped. Drawn from the shipped screens.</figcaption>
-</figure>
-<div class="cs-decision">
-  <h3 class="cs-h2">1. Guidance, one decision at a time</h3>
-  <p class="cs-p"><strong>The flow presents one step at a time, with opinionated defaults and guidance beside each field.</strong> It shows what is happening as the assistant is set up and validates settings where it can.</p>
-  <div class="cs-outcome">
-    <p class="cs-outcome-label">Outcome.</p>
-    <p>Reduced the burden of configuration and turned a complex capability into a setup people could finish.</p>
-  </div>
-  <figure class="cs-figure">
-    <img src="assets/askai/askai-step1-domains.png" width="1440" height="900" loading="lazy" alt="Step 1 of 3, add domains, with a field to add a domain, an empty table of added domains and guidance beside the form explaining that Ask AI only responds on the domains listed, with examples such as docs.example.com." />
-    <figcaption>Step 1 of 3. Add the domains where Ask AI is allowed to run, with examples beside the form. Sandbox application, no customer data.</figcaption>
-  </figure>
-  <figure class="cs-figure">
-    <img src="assets/askai/askai-configure-model.png" width="1440" height="900" loading="lazy" alt="Step 2 of 3, configure model and settings, with fields for the language model provider, the model, the API key, a maximum token limit and a configuration name, and guidance for each beside the form." />
-    <figcaption>Step 2 of 3. The model, API key and token limit are all chosen inside the dashboard, with guidance beside each field. Sandbox application, no customer data.</figcaption>
-  </figure>
-  <figure class="cs-figure">
-    <img src="assets/askai/askai-setup-flow.png" width="1440" height="900" loading="lazy" alt="Step 3 of 3, define assistant behaviour, with a choice between starting from a template or creating a new prompt, three ready-made prompts to pick from and guidance beside the form." />
-    <figcaption>Step 3 of 3. Define how the assistant behaves, starting from a ready-made prompt or writing a new one. Sandbox application, no customer data.</figcaption>
-  </figure>
-</div>
-<div class="cs-decision">
-  <h3 class="cs-h2">2. One place, no code</h3>
-  <p class="cs-p"><strong>I removed the need to switch between code and the dashboard during setup.</strong> Every setting a person needs lives in the product, not in code they have to manage separately.</p>
-  <figure class="cs-figure">
-    <img src="assets/askai/askai-landing.png" width="1440" height="900" loading="lazy" alt="The Ask AI landing page inside the dashboard, headed Your Docs, smarter support, powered by Ask AI, with a Create your assistant button beside a preview of the assistant answering." />
-    <figcaption>The Ask AI landing page inside the dashboard, where setup starts. Sandbox application, no customer data.</figcaption>
-  </figure>
-</div>
-<div class="cs-decision">
-  <h3 class="cs-h2">3. The assistant and its analytics together</h3>
-  <p class="cs-p"><strong>After setup, the assistant and its analytics sit on one page.</strong> The product stays coherent beyond onboarding rather than turning into a set of disconnected screens.</p>
-  <figure class="cs-figure">
-    <img src="assets/askai/askai-assistant-analytics.png" width="1440" height="900" loading="lazy" alt="An assistant detail page showing its model configuration and prompt, three performance charts for questions, upvotes and downvotes, and a thread depth histogram." />
-    <figcaption>A configured assistant with its prompt and performance analytics on one page. Sandbox application with placeholder figures, no customer data.</figcaption>
-  </figure>
-</div>
-</div>
-
-<hr class="cs-divider">
-
-<div class="cs-section">
-<h2 class="cs-section-label">The roadblocks and how I got past them<span class="stop">.</span></h2>
-<div class="cs-decision">
-  <h3 class="cs-h2">1. The team wanted the thinner setup so it could ship faster</h3>
-  <p class="cs-p"><strong>The engineering manager and the product manager favoured the thin setup.</strong> Senior leadership wanted Ask AI out quickly. I did not argue in the abstract. I walked the team through the flows, showing the pitfalls of a split setup and how the guided flow avoided each one. Then I built a prototype and used it with the team. The prototype is what won their buy in.</p>
-  <div class="cs-outcome">
-    <p class="cs-outcome-label">Outcome.</p>
-    <p>The team committed to a guided setup inside the product.</p>
-  </div>
-</div>
-<div class="cs-decision">
-  <h3 class="cs-h2">2. Why a wizard, for a developer product?</h3>
-  <p class="cs-p"><strong>The engineering manager championed the view that developer products should put speed first.</strong> I agree. But speed meant time to a working assistant, not fewer screens. Setup spanned the Algolia dashboard and the customer's own code. We could not see errors on their side, so a mistake only showed when the assistant failed in front of readers. I made the Algolia side hard to get wrong with three steps, opinionated defaults, validation and ready-made prompts. The instructions for their code stayed short and clear.</p>
-  <div class="cs-outcome">
-    <p class="cs-outcome-label">Outcome.</p>
-    <p>No configuration tickets. Most people who left did so before the wizard began.</p>
-  </div>
-</div>
-<div class="cs-decision">
-  <h3 class="cs-h2">3. Engineering was already building</h3>
-  <p class="cs-p"><strong>Features were moving toward code while the design was still taking shape.</strong> I worked closely with engineering from the start and agreed early which parts needed design detail and which did not. Engineers saw the flows as they formed, so they could build the framework first and add the detail as each part landed.</p>
-  <div class="cs-outcome">
-    <p class="cs-outcome-label">Outcome.</p>
-    <p>Design and engineering moved together rather than one waiting on the other.</p>
-  </div>
-</div>
-</div>
-
-<hr class="cs-divider">
-
-<div class="cs-section">
-<h2 class="cs-section-label">With more time<span class="stop">.</span></h2>
-<p class="cs-p">Moving fast meant two trade-offs I would revisit. Both were the right call for the deadline.</p>
-<p class="cs-p"><strong>I would test with the teams who actually set up Ask AI.</strong> Three customer success managers were the quickest way to test the flows. They know the platform deeply. Next I would test with teams who run documentation sites, including less technical ones, to see whether the guided setup holds up for them too.</p>
-<p class="cs-p"><strong>I would measure each step from launch.</strong> Zero configuration tickets suggests the people who set up an assistant could do it without help. Measuring each step would show exactly where the others stopped, so the drop off would be a number rather than a reading of session recordings.</p>
-</div>
-
-<hr class="cs-divider">
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">Context<span class="stop">.</span></h2>
+          <p class="cs-split-lead">DocSearch is Algolia's open source search for technical documentation. Ask AI was the assistant built into it.</p>
+        </div>
+        <ol class="cs-index">
+          <li class="cs-row"><p class="cs-label">Reach</p><p class="cs-row-title">Most docs sites on the web.</p><p class="cs-row-text">DocSearch serves the vast majority of technical documentation sites.</p></li>
+          <li class="cs-row"><p class="cs-label">Shortcut</p><p class="cs-row-title">Cmd + K.</p><p class="cs-row-text">DocSearch invented the keyboard shortcut that docs sites now use to open search.</p></li>
+          <li class="cs-row"><p class="cs-label">Setup</p><p class="cs-row-title">Almost entirely in code.</p><p class="cs-row-text">Teams added it to their site in code. The dashboard offered only a very basic interface for it.</p></li>
+        </ol>
+      </div>
+      <p class="cs-p"><strong>Ask AI added an assistant on top of DocSearch.</strong> An assistant needs a model, an API key, a prompt and a list of sites it may answer on. None of that had a home in the product yet.</p>
+    </div>
 
     <div class="cs-section">
-<h2 class="cs-section-label">Where it landed<span class="stop">.</span></h2>
-<p class="cs-p"><strong>In the first 30 days, 86 people completed the guided setup and no support tickets were tied to configuration errors.</strong>
-[FIGURE 10 · assets/askai/askai-assistant-created.png · The moment setup completes. The new assistant is listed with its prompt and a banner points to the one step left, adding Ask AI to the documentation site. Sandbox application, no customer data.]</p>
-<p class="cs-p"><strong>The 86 completions were 26.7% of the people who started setup.</strong> Ask AI was a new feature, so there was no earlier flow to compare against. Most people who did not finish never got past the landing screen. Session recordings suggest they were exploring the feature rather than setting up an assistant.</p>
-<p class="cs-p"><strong>The approach outlived the launch.</strong> Product managers used the framing to align leadership on scope and direction. Other designers took up the onboarding model. Its patterns shaped onboarding in Agent Studio, Algolia's tool for building AI agents.</p>
-<p class="cs-next">&rarr; Full story and decisions in an interview</p>
-</div>
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">Two users, two different starting points<span class="stop">.</span></h2>
+        </div>
+        <ol class="cs-index">
+          <li class="cs-row"><p class="cs-label">Who DocSearch was built for</p><p class="cs-row-title">Engineers.</p><ul class="cs-row-list"><li>Add search to a docs site in code</li><li>Configure how the site is crawled</li><li>Tune the results</li></ul></li>
+          <li class="cs-row"><p class="cs-label">Who Ask AI needed to reach</p><p class="cs-row-title">Docs teams, support managers and content specialists.</p><ul class="cs-row-list"><li>Set up an assistant without writing code</li><li>Choose a model and prompt that fit their docs</li><li>See what readers ask and whether the answers helped</li></ul></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">Goals and constraints<span class="stop">.</span></h2>
+      <div class="cs-ledger">
+        <div class="cs-ledger-head"><p>Goals</p><p>Constraints</p></div>
+        <div class="cs-ledger-row">
+          <div><p class="cs-label"><span class="cs-k">Goal / </span>Strategic</p><p class="cs-row-title">Ship it fast.</p><p class="cs-row-text">AI features were becoming table stakes and senior leadership wanted Ask AI out quickly.</p></div>
+          <div><p class="cs-label"><span class="cs-k">Constraint / </span>Speed</p><p class="cs-row-title">A leadership deadline.</p><p class="cs-row-text">The quickest build was a thin setup, so anything more had to earn its time.</p></div>
+        </div>
+        <div class="cs-ledger-row">
+          <div><p class="cs-label"><span class="cs-k">Goal / </span>User</p><p class="cs-row-title">A setup anyone can finish.</p><p class="cs-row-text">Anyone running a docs site gets to a working assistant without help.</p></div>
+          <div><p class="cs-label"><span class="cs-k">Constraint / </span>Two sides</p><p class="cs-row-title">Setup spans two codebases.</p><p class="cs-row-text">Part of the setup lived in the customer's own code, where we could not see their errors.</p></div>
+        </div>
+        <div class="cs-ledger-row">
+          <div><p class="cs-label"><span class="cs-k">Goal / </span>Business</p><p class="cs-row-title">Show the value after setup.</p><p class="cs-row-text">The assistant and its analytics on one page, so teams can see what readers ask and how answers land.</p></div>
+          <div><p class="cs-label"><span class="cs-k">Constraint / </span>Research</p><p class="cs-row-title">Customers came late.</p><p class="cs-row-text">Early flows were tested with customer success managers. Customers joined through the private and public beta.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">What we learned<span class="stop">.</span></h2>
+          <p class="cs-label">From multiple rounds of testing across the private and public beta, starting with customer success managers.</p>
+        </div>
+        <ol class="cs-index is-plain">
+          <li class="cs-row"><p class="cs-row-title">Everything at once overwhelmed people.</p><p class="cs-row-text">In a long form every setting arrived together. One task per step gave people a sense of progress and control.</p></li>
+          <li class="cs-row"><p class="cs-row-title">The job, not the system.</p><p class="cs-row-text">Flows built around configurations and prompts as separate objects tested worse than one path that followed the job.</p></li>
+          <li class="cs-row"><p class="cs-row-title">Analytics mattered as much as setup.</p><p class="cs-row-text">Beta customers wanted to see readers' conversations and their feedback on each answer.</p></li>
+          <li class="cs-row"><p class="cs-row-title">Setup held up with real customers.</p><p class="cs-row-text">In the private beta 9 of 11 customers completed setup and none reported significant setup problems.</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">Key decisions<span class="stop">.</span></h2>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 1</p>
+        <p class="cs-dq">Where should setup live<span class="stop">?</span></p>
+        <ol class="cs-dopts">
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">One long form, or configuration in code.</p><p class="cs-row-text">Fastest to build. Fine for engineers and a wall for everyone else.</p></li>
+          <li class="cs-dopt"><p class="cs-pick is-chosen">Chosen</p><p class="cs-row-title">Guided steps inside the dashboard.</p><p class="cs-row-text">One decision per step with defaults and guidance, so anyone running a docs site could finish.</p></li>
+        </ol>
+        <p class="cs-dnote"><strong>The concerns were real.</strong> Too many steps, too long to complete and more to maintain. Testing showed the steps reduced the load enough to outweigh the length.</p>
+      </div>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 2</p>
+        <p class="cs-dq">How should the flow be organised<span class="stop">?</span></p>
+        <ol class="cs-dopts">
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">Around the system.</p><p class="cs-row-text">Configurations and prompts as separate objects, each with branches to create, edit and delete. Two versions tested worse.</p></li>
+          <li class="cs-dopt"><p class="cs-pick is-chosen">Chosen</p><p class="cs-row-title">Around the job.</p><p class="cs-row-text">One path and three numbered steps, domains, model, then prompt, from the landing page to a working assistant.</p></li>
+        </ol>
+        <figure class="cs-figure">
+          <img src="assets/askai/askai-flow-shipped.svg" alt="The shipped flow, one path and three numbered steps from the landing page to a working assistant." />
+          <figcaption>The third version followed the job. It tested best and shipped. Drawn from the shipped screens.</figcaption>
+        </figure>
+        <figure class="cs-figure">
+          <img src="assets/askai/askai-configure-model.png" alt="Step 2 of 3, configure model and settings, with guidance beside each field." loading="lazy" />
+          <figcaption>Step 2 of 3. The model, API key and token limit are chosen inside the dashboard, with guidance beside each field. Sandbox application, no customer data.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 3</p>
+        <p class="cs-dq">After setup, one place<span class="stop">.</span></p>
+        <div class="cs-dopts">
+          <div class="cs-dopt"><p class="cs-row-title">Editing reuses the setup screens.</p><p class="cs-row-text">The assistant sits beside its analytics. A person drops into any single step, changes it and saves, with the same layout and guidance they used to create it.</p></div>
+        </div>
+        <p class="cs-dnote"><strong>Outcome.</strong> 35% of people refined their assistant after setup (47 of 133) without raising a support ticket.</p>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side"><h2 class="cs-section-label">Friction<span class="stop">.</span> Should Ask AI ship with the thin setup<span class="stop">?</span></h2></div>
+        <ol class="cs-index is-plain">
+          <li class="cs-row"><p class="cs-row-title">The proposal.</p><ul class="cs-row-list"><li>The engineering and product managers favoured a thin setup split between code and the dashboard</li><li>Senior leadership wanted Ask AI out fast</li><li>Developer products should put speed first</li></ul></li>
+          <li class="cs-row"><p class="cs-row-title">Why I pushed back.</p><ul class="cs-row-list"><li>Speed should mean time to a working assistant, not fewer screens</li><li>We could not see errors in the customer's code, so the Algolia side had to be hard to get wrong</li><li>A split setup only worked for engineers</li></ul></li>
+          <li class="cs-row"><p class="cs-row-title">How it resolved.</p><ul class="cs-row-list"><li>I walked the team through the flows and the pitfalls of a split setup</li><li>I built a prototype and used it with the team</li><li>The team committed to a guided setup inside the product</li></ul></li>
+        </ol>
+      </div>
+      <p class="cs-p"><strong>Engineering was already building while the design took shape.</strong> I agreed early which parts needed design detail, so engineers built the framework first and added detail as each part landed.</p>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">Impact<span class="stop">.</span></h2>
+      <div class="cs-stats">
+        <div class="cs-stat"><p class="cs-stat-num">86</p><p class="cs-stat-text">People completed setup in the first 30 days</p></div>
+        <div class="cs-stat"><p class="cs-stat-num">0</p><p class="cs-stat-text">Support tickets tied to configuration errors</p></div>
+        <div class="cs-stat"><p class="cs-stat-num">9/11</p><p class="cs-stat-text">Private beta customers who completed setup</p></div>
+        <div class="cs-stat"><p class="cs-stat-num">35%</p><p class="cs-stat-text">Refined their assistant after setup, 47 of 133</p></div>
+      </div>
+      <blockquote class="cs-quote"><p>“The setup and configuration couldn't have been easier honestly.”</p></blockquote>
+      <p class="cs-p"><strong>The approach outlived the product.</strong> Other designers took up the onboarding model. It is now how people create every agentic experience in Agent Studio, which Ask AI has since been folded into.</p>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">Limitations and lessons<span class="stop">.</span></h2>
+        </div>
+        <ol class="cs-index">
+          <li class="cs-row"><p class="cs-label">It worked</p><p class="cs-row-title">Non engineers could set it up.</p><p class="cs-row-text">The 86 completions were 26.7% of people who started. Most who left never got past the landing screen.</p></li>
+          <li class="cs-row"><p class="cs-label">Where it lost people</p><p class="cs-row-title">Writing the prompt.</p><p class="cs-row-text">The biggest drop off, 22%, was at the prompt step. 81% chose a ready made template.</p></li>
+          <li class="cs-row"><p class="cs-label">With more time</p><p class="cs-row-title">Test with docs teams.</p><p class="cs-row-text">I would test with the teams who actually set it up, including less technical ones.</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">Where I was taking it next<span class="stop">.</span></h2>
+      <p class="cs-lead">Two ideas made the roadmap. I took both from wireframe to high fidelity, twice.</p>
+      <p class="cs-label cs-concept">Self initiated concept, 2026. Not shipped. Demo data for a made up docs site.</p>
+
+      <div class="cs-step">
+        <p class="cs-step-num">Step 1</p>
+        <h3 class="cs-step-title">Richer, deeper analytics<span class="stop">.</span></h3>
+        <p class="cs-step-text">A clearer view of what is happening in conversations, where the problems are and where the opportunities are.</p>
+      </div>
+      <div class="cs-explore">
+        <div class="cs-shot"><div class="cs-shot-frame"><img src="assets/askai-next/b01.png" alt="Analytics page pushed further, with a dark summary band, sparklines and richer charts." loading="lazy" /></div></div>
+        <div class="cs-explore-side">
+          <h4>The page a site owner lands on after setup. It shows how the assistant is doing and which conversations need attention.</h4>
+          <div class="cs-explore-block">
+            <p class="cs-label">Key decisions</p>
+            <ol>
+              <li><strong>Lead with four numbers in one band.</strong> Each carries its trend, so the state of the assistant reads in a glance.</li>
+              <li><strong>Turn a drop into a task.</strong> An insight line names the change and links to the poor conversations.</li>
+              <li><strong>Show every conversation as a strip.</strong> One mark per reply makes a failing thread visible before it is opened.</li>
+            </ol>
+          </div>
+          <div class="cs-explore-block">
+            <p class="cs-label">Why</p>
+            <p>Site owners could not see which answers failed. Everything else stays inside the design system.</p>
+          </div>
+          <div class="cs-explore-block">
+            <p class="cs-label">Explore the page</p>
+            <ol class="cs-areas">
+              <li data-k="Summary" data-box="23.61,6.28,74.17,26.82" data-img="assets/askai-next/crop-hero-band@2x.png" data-alt="Dark summary band with four numbers, their trends and an insight line.">
+                <button type="button"><span class="cs-n">1</span><span class="cs-area-title">One band for the numbers that matter.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>Four numbers, each with its month trend beside it, in one dark band at the top of the page.</p><p><strong>The insight line turns a drop into a task.</strong> It says what changed and links straight to the conversations that went badly.</p></div>
+              </li>
+              <li data-k="Prompt" data-pin="end" data-box="22.92,33.33,75.35,3.9" data-img="assets/askai-next/crop-token-bar@2x.png" data-alt="Prompt strip with a bar showing the core prompt and its conditional rules.">
+                <button type="button"><span class="cs-n">2</span><span class="cs-area-title">The prompt in use, at a glance.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The prompt sits under the numbers as one bar. The core is always sent and each conditional rule only when it is triggered.</p><p>It links the numbers to the prompt behind them, and Edit prompt is one click away.</p></div>
+              </li>
+              <li data-k="Feedback" data-box="22.92,37.3,37.85,17.54" data-img="assets/askai-next/crop-feedback-chart@2x.png" data-alt="Feedback chart with upvotes above the line and downvotes below.">
+                <button type="button"><span class="cs-n">3</span><span class="cs-area-title">Votes split by the line.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>Upvotes sit above the line and downvotes below it, one pair of bars per day.</p><p>A bad week shows up as a heavier band under the line without reading a single number.</p></div>
+              </li>
+              <li data-k="Threads" data-box="60.28,37.3,37.85,17.54" data-img="assets/askai-next/crop-thread-chart@2x.png" data-alt="Thread length chart with the most common length highlighted.">
+                <button type="button"><span class="cs-n">4</span><span class="cs-area-title">The answer first.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The most common conversation length is stated above the chart and its bar is lit.</p><p>The chart backs up the answer instead of making people find it.</p></div>
+              </li>
+              <li data-k="Conversations" data-box="22.92,61.4,75.35,32.78" data-img="assets/askai-next/crop-reply-strips@2x.png" data-alt="Recent conversations, each with a strip of marks showing which replies were voted up or down.">
+                <button type="button"><span class="cs-n">5</span><span class="cs-area-title">A strip for every conversation.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>One mark per reply, above the line if it was upvoted and below if it was downvoted.</p><p><strong>Site owners could not see which answers failed.</strong> A bad thread now stands out before anyone opens it.</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-step">
+        <p class="cs-step-num">Step 2</p>
+        <h3 class="cs-step-title">Conditional prompts<span class="stop">.</span></h3>
+        <p class="cs-step-text">Prompts that only run when a defined trigger fires, so people spend fewer tokens on every question.</p>
+      </div>
+      <div class="cs-explore">
+        <div class="cs-shot"><div class="cs-shot-frame"><img src="assets/askai-next/b09.png" alt="Prompt builder pushed further, with the token band and If and Then cards." loading="lazy" /></div></div>
+        <div class="cs-explore-side">
+          <h4>Where a site owner writes how the assistant behaves. A core prompt is sent with every question and each conditional prompt only when a question triggers it.</h4>
+          <div class="cs-explore-block">
+            <p class="cs-label">Key decisions</p>
+            <ol>
+              <li><strong>Show the prompt as a cost.</strong> A band at the top shows what the last test sent, so the saving is visible before anything is saved.</li>
+              <li><strong>Write a rule as an If and a Then.</strong> Two fields instead of one long instruction, so each rule reads on its own and can be reordered.</li>
+              <li><strong>Prove it in the test.</strong> The test reply lists which parts of the prompt were sent and which stayed out.</li>
+            </ol>
+          </div>
+          <div class="cs-explore-block">
+            <p class="cs-label">Why</p>
+            <p>Site owners could not see what a prompt cost. One long prompt sends every instruction with every question, even the ones that do not apply.</p>
+          </div>
+          <div class="cs-explore-block">
+            <p class="cs-label">Explore the page</p>
+            <ol class="cs-areas">
+              <li data-k="Budget" data-box="22.92,18.51,75.35,15.24" data-img="assets/askai-next/crop-token-band@2x.png" data-alt="Token band showing the core prompt and three conditional rules, with one rule triggered.">
+                <button type="button"><span class="cs-n">1</span><span class="cs-area-title">The prompt as a budget.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The band shows what the last test sent against one long prompt and the token limit.</p><p>Solid is always sent. Hatched is sent only when a question triggers it, and the rule that fired fills in.</p></div>
+              </li>
+              <li data-k="Core" data-box="26.74,34.4,44.44,16.98" data-img="assets/askai-next/crop-core-prompt@2x.png" data-alt="Core prompt card with its token count and share of the token limit.">
+                <button type="button"><span class="cs-n">2</span><span class="cs-area-title">A core prompt, kept short.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The core is sent with every question, so its token count and its share of the limit sit right beside it.</p><p>Anything that only matters sometimes can move into a conditional prompt below.</p></div>
+              </li>
+              <li data-k="Rule" data-box="26.74,55.8,44.44,13.06" data-img="assets/askai-next/crop-rule-card@2x.png" data-alt="A conditional rule written as an If and a Then.">
+                <button type="button"><span class="cs-n">3</span><span class="cs-area-title">A rule is an If and a Then.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>Two fields instead of one long instruction. Each rule shows its own token cost and the variables it uses.</p><p>The rule that fired in the last test is marked, so cause and effect sit together.</p></div>
+              </li>
+              <li data-k="Test" data-box="71.53,34.3,26.74,35.93" data-img="assets/askai-next/crop-test-panel@2x.png" data-alt="Test panel showing which parts of the prompt were sent.">
+                <button type="button"><span class="cs-n">4</span><span class="cs-area-title">Proof in the test.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The reply lists which parts of the prompt were sent and which stayed out.</p><p>It also says how many tokens that saved against one long prompt.</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-cols3" style="margin-top:56px">
+        <div class="cs-col"><p class="cs-label">Kept from the design system</p><ul><li>Navigation, type and spacing</li><li>Form fields, buttons and menus</li><li>The setup layout people already knew</li></ul></div>
+        <div class="cs-col"><p class="cs-label">Pushed past it</p><ul><li>A dark band for the key numbers</li><li>Sparklines and split charts</li><li>A strip per conversation and a token band</li></ul></div>
+        <div class="cs-col"><p class="cs-label">Why</p><ul><li>Site owners could not see which answers failed</li><li>They could not see what a prompt cost</li><li>Those two gaps earned the extra emphasis</li></ul></div>
+      </div>
+
+      <p class="cs-next">&rarr; Full story and decisions in an interview</p>
+    </div>
 
   </div>
 
@@ -655,5 +520,78 @@
   </footer>
 <!-- /footer -->
 
+  <dialog class="cs-zoom" aria-labelledby="cs-zoom-title">
+    <div class="cs-zoom-img"><img alt="" /></div>
+    <div class="cs-zoom-body">
+      <p class="cs-label cs-zoom-k"></p>
+      <p class="cs-zoom-title" id="cs-zoom-title"></p>
+      <div class="cs-zoom-copy"></div>
+    </div>
+    <div class="cs-zoom-bar">
+      <button type="button" data-prev>&larr; Previous</button>
+      <span class="cs-zoom-count"></span>
+      <span><button type="button" data-next>Next &rarr;</button> <button type="button" data-close>Close</button></span>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      // A zoomed area is never shown more than twice its size on the page, or past the crop's own pixels.
+      var MAX_ZOOM = 2, CROP_DENSITY = 2;
+      var dlg = document.querySelector('dialog.cs-zoom'), img = dlg.querySelector('.cs-zoom-img img');
+      var group = null, cur = 0;
+
+      function fit() {
+        var area = group.areas[cur], pad = window.innerWidth < 900 ? 32 : 80;
+        var onPage = group.frame.clientWidth * area.box[2] / 100;
+        var w = Math.min(onPage * MAX_ZOOM, img.naturalWidth / CROP_DENSITY || onPage * MAX_ZOOM, window.innerWidth - 48 - pad);
+        img.style.width = Math.round(w) + 'px';
+        dlg.style.width = Math.min(Math.max(w + pad, 560), window.innerWidth - 48) + 'px';
+      }
+      function show(g, i) {
+        group = g; cur = (i + g.areas.length) % g.areas.length;
+        var a = g.areas[cur];
+        img.onload = fit; img.src = a.img; img.alt = a.alt;
+        if (img.complete) fit();
+        dlg.querySelector('.cs-zoom-k').textContent = (cur + 1) + ' · ' + a.k;
+        dlg.querySelector('.cs-zoom-title').textContent = a.title;
+        dlg.querySelector('.cs-zoom-copy').innerHTML = a.body;
+        dlg.querySelector('.cs-zoom-count').textContent = (cur + 1) + ' of ' + g.areas.length;
+        if (!dlg.open) dlg.showModal();
+      }
+      dlg.querySelector('[data-prev]').onclick = function () { show(group, cur - 1); };
+      dlg.querySelector('[data-next]').onclick = function () { show(group, cur + 1); };
+      dlg.querySelector('[data-close]').onclick = function () { dlg.close(); };
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') show(group, cur + 1);
+        if (e.key === 'ArrowLeft') show(group, cur - 1);
+      });
+
+      document.querySelectorAll('.cs-explore').forEach(function (el) {
+        var g = { frame: el.querySelector('.cs-shot-frame'), areas: [] };
+        el.querySelectorAll('.cs-areas > li').forEach(function (li, i) {
+          var a = {
+            k: li.dataset.k, img: li.dataset.img, alt: li.dataset.alt,
+            box: li.dataset.box.split(',').map(Number),
+            title: li.querySelector('.cs-area-title').textContent,
+            body: li.querySelector('.cs-area-body').innerHTML
+          };
+          g.areas.push(a);
+          var hs = document.createElement('button');
+          hs.type = 'button'; hs.className = 'cs-hs' + (li.dataset.pin === 'end' ? ' is-pin-end' : '');
+          hs.setAttribute('aria-label', (i + 1) + '. ' + a.title);
+          hs.style.cssText = 'left:' + a.box[0] + '%;top:' + a.box[1] + '%;width:' + a.box[2] + '%;height:' + a.box[3] + '%';
+          hs.innerHTML = '<span class="cs-n" aria-hidden="true">' + (i + 1) + '</span>';
+          hs.onclick = function () { show(g, i); };
+          g.frame.appendChild(hs);
+          var btn = li.querySelector('button');
+          btn.onclick = function () { show(g, i); };
+          ['mouseenter', 'focus'].forEach(function (ev) { btn.addEventListener(ev, function () { hs.classList.add('is-on'); }); });
+          ['mouseleave', 'blur'].forEach(function (ev) { btn.addEventListener(ev, function () { hs.classList.remove('is-on'); }); });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
