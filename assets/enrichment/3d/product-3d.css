@@ -1,0 +1,34 @@
+/* Live 3D stage over the product screen. Type and colours match the vision prototype. */
+.p3d { position: relative; width: 100%; overflow: hidden; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.14); }
+.cs-hero-fig .p3d .p3d-still { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: none; }
+.p3d-live { position: absolute; left: 0; top: 0; height: 1013px; transform-origin: 0 0; opacity: 0; pointer-events: none; transition: opacity .6s var(--ease, ease); font: 400 15px/1.5 'Inter', system-ui, sans-serif; color: #fff; }
+.p3d.is-live .p3d-live { opacity: 1; pointer-events: auto; }
+.p3d-box { position: absolute; }
+.p3d-model { position: absolute; left: 7%; top: 2%; width: 86%; height: 86%; background: transparent; --poster-color: transparent; cursor: grab; }
+.p3d-model:active { cursor: grabbing; }
+.p3d-leaders { position: absolute; inset: 0; pointer-events: none; }
+.p3d-leader, .p3d-callout { transition: opacity .2s ease; }
+.p3d-leader path { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 1; }
+.p3d-leader .ring { fill: rgba(124,157,255,.22); stroke: #7c9dff; stroke-width: 1; }
+.p3d-leader .dot { fill: #fff; }
+.p3d-leader--available path { stroke-dasharray: 3 4; stroke: rgba(255,255,255,.36); }
+.p3d-leader--available .ring { fill: none; stroke: rgba(255,255,255,.5); stroke-dasharray: 2 3; }
+.p3d-leader--available .dot { fill: rgba(255,255,255,.6); }
+.p3d-leader.is-active path { stroke: #fff; }
+.p3d-leader.is-active .ring { fill: rgba(124,157,255,.5); }
+.p3d-leader.is-dim, .p3d-callout.is-dim { opacity: .3; }
+.p3d-leader.is-away, .p3d-callout.is-away { opacity: .22; }
+.p3d-callout { position: absolute; transform: translateY(-50%); padding: 0; border: 0; background: none; color: #fff; text-align: left; font: inherit; cursor: default; }
+.p3d-callout--l { text-align: right; }
+.p3d-callout small { display: block; font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: .03em; color: rgba(255,255,255,.58); }
+.p3d-callout b { display: block; font: 600 19px/1.25 'Sora', 'Inter', system-ui, sans-serif; letter-spacing: -.02em; }
+.p3d-callout em { display: block; font-size: 11px; font-style: normal; line-height: 1.5; color: rgba(255,255,255,.45); }
+.p3d-callout--available b { color: rgba(255,255,255,.6); font-weight: 500; }
+.p3d-tools { position: absolute; display: flex; align-items: center; gap: 20px; }
+.p3d-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.09); }
+.p3d-seg button { height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: none; font: 600 13px/1 'Inter', system-ui, sans-serif; color: rgba(255,255,255,.7); cursor: pointer; }
+.p3d-seg button[aria-pressed="true"] { background: #fff; color: #000033; }
+.p3d-seg button:focus-visible, .p3d-callout:focus-visible { outline: 2px solid #7c9dff; outline-offset: 2px; }
+.p3d-hint { display: flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,.55); }
+.p3d-hint svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .p3d-live, .p3d-leader, .p3d-callout { transition: none; } }

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI product data enrichment — Adam Males</title>
+  <meta name="description" content="Bringing an acquired AI enrichment product into Algolia's dashboard, then setting out an end to end vision for how customers trust, fix and prove AI written product data." />
+  <meta property="og:title" content="AI product data enrichment — Adam Males" />
+  <meta property="og:description" content="Bringing an acquired AI enrichment product into Algolia's dashboard, then setting out an end to end vision for how customers trust, fix and prove AI written product data." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Onest:wght@400;500;600;700&family=Sora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="stylesheet" href="assets/case-study.css" />
+  <link rel="stylesheet" href="assets/enrichment/3d/product-3d.css" />
+  <style>
+    /* Open questions for Adam. Remove before publishing. */
+    .ask { background: #FFF1A8; font-family: var(--mono); font-size: 12px; font-weight: 500; padding: 1px 6px; color: #5A4A00; white-space: nowrap; letter-spacing: 0; }
+    .cs-credit { margin-top: 12px; font-size: 13px; }
+    .cs-research { margin-top: 72px; }
+    .cs-research .cs-step-title { margin-top: 0; }
+  </style>
+</head>
+<body>
+
+  <div class="cs-hero">
+    <nav class="cs-nav">
+      <a class="cs-back" href="/">← Back</a>
+    </nav>
+    <header class="cs-header">
+      <p class="cs-eyebrow"><a href="https://www.algolia.com" target="_blank" rel="noopener">Algolia</a> <span class="sep">·</span> 2026 <span class="sep">·</span> Design lead</p>
+      <h1 class="cs-title">AI product data enrichment<span class="stop">.</span></h1>
+    </header>
+  </div>
+
+  <div class="cs-header cs-intro">
+    <figure class="cs-hero-fig is-framed">
+      <div class="p3d" data-model="assets/enrichment/3d/shoe.glb" data-plate="assets/enrichment/3d/plate@2x.webp" data-viewer="assets/vendor/model-viewer.min.js">
+        <img class="p3d-still" src="assets/enrichment/explore/product@2x.webp" alt="Vision concept. A red trainer on a dark stage with callouts for each value the AI found, such as lace up closure, knit mesh upper and white sole, beside a panel listing where each value came from." width="1440" height="1013" />
+      </div>
+    </figure>
+    <p class="cs-label cs-credit">Vision concept, made up data. 3D shoe from the Khronos glTF samples, © 2021 Shopify, CC BY 4.0.</p>
+    <section class="cs-tldr" aria-label="Summary">
+      <h2 class="cs-tldr-label">Too long, didn’t read<span class="stop">.</span></h2>
+      <p class="cs-tldr-item"><strong>Algolia acquired Velou, a company that fills in missing product data with AI.</strong> Shoppers search and filter on attributes like colour, material and fit. A product with those attributes missing is a product nobody finds.</p>
+      <p class="cs-tldr-item"><strong>I designed the first version inside Algolia's dashboard at the integration offsite. Then I argued that what came next had to earn trust, not copy the acquired product's screens.</strong></p>
+      <p class="cs-tldr-item"><strong>The first version was signed off in October and is now in private beta with a handful of enterprise customers.</strong></p>
+      <p class="cs-tldr-item"><strong>Then I set out the whole loop, from a search that found nothing to proof that it now finds something.</strong> A self initiated vision, taken from blue sky into the dashboard's own components.</p>
+    </section>
+  </div>
+
+  <div class="cs-meta">
+    <div class="meta-item"><p class="meta-label">My role.</p><p class="meta-value">Design lead</p></div>
+    <div class="meta-item"><p class="meta-label">Team.</p><p class="meta-value">Product manager<br>Engineering lead and front end engineer<br>The acquired company's team</p></div>
+    <div class="meta-item"><p class="meta-label">Scope.</p><p class="meta-value">First version screens and prototype<br>Ranked design debt for what came next<br>End to end vision</p></div>
+    <div class="meta-item"><p class="meta-label">Outcome.</p><p class="meta-value">First version signed off and built<br>A vision from failing search to proof</p></div>
+  </div>
+
+  <div class="cs-body">
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">Context<span class="stop">.</span></h2>
+          <p class="cs-split-lead">Algolia is a search and discovery platform. Developers use its APIs to power search, recommendations and browsing on websites and apps.</p>
+        </div>
+        <ol class="cs-index">
+          <li class="cs-row"><p class="cs-label">Product</p><p class="cs-row-title">Search built for developers.</p><p class="cs-row-text">Integrated through APIs and tuned in a dashboard.</p></li>
+          <li class="cs-row"><p class="cs-label">Customers</p><p class="cs-row-title">Retail, media and software.</p><p class="cs-row-text">Companies that need people to find products, content and answers fast.</p></li>
+          <li class="cs-row"><p class="cs-label">Business model</p><p class="cs-row-title">Priced on usage.</p><p class="cs-row-text">Plans scale with search volume, with AI features in the higher tiers.</p></li>
+        </ol>
+      </div>
+      <p class="cs-p"><strong>Enrichment reads a product's photos and text and fills in the attributes shoppers search for.</strong> Algolia had its own version that only staff could run. Velou had a full product of its own. After the acquisition the two had to become one thing that existing Algolia customers could see in the dashboard, on a hard date.</p>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">Two users, one handover<span class="stop">.</span></h2>
+        </div>
+        <ol class="cs-index">
+          <li class="cs-row"><p class="cs-label">Who ran enrichment before</p><p class="cs-row-title">Algolia staff.</p><ul class="cs-row-list"><li>Ran each enrichment job for a customer in an internal admin tool</li><li>Checked the results by hand</li><li>Fixed wrong values when a customer raised them</li></ul></li>
+          <li class="cs-row"><p class="cs-label">Who it needed to reach</p><p class="cs-row-title">Merchandisers at retail customers.</p><ul class="cs-row-list"><li>See what the AI added and where the gaps are</li><li>Fix a wrong value and know the fix will stick</li><li>See whether search got better</li></ul></li>
+        </ol>
+      </div>
+      <p class="cs-p"><strong>Thousands of products would be enriched at once through an API.</strong> The screens were for the person checking a handful of them, so every page had to start from what needed attention.</p>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">Goals and constraints<span class="stop">.</span></h2>
+      <div class="cs-ledger">
+        <div class="cs-ledger-head"><p>Goals</p><p>Constraints</p></div>
+        <div class="cs-ledger-row">
+          <div><p class="cs-label"><span class="cs-k">Goal / </span>Strategic</p><p class="cs-row-title">One product from two.</p><p class="cs-row-text">The acquired service had to feel like part of Algolia, not a product bolted on to the side.</p></div>
+          <div><p class="cs-label"><span class="cs-k">Constraint / </span>Speed</p><p class="cs-row-title">A hard date.</p><p class="cs-row-text">The first version had to be read only. Customers could look but not change anything.</p></div>
+        </div>
+        <div class="cs-ledger-row">
+          <div><p class="cs-label"><span class="cs-k">Goal / </span>User</p><p class="cs-row-title">Trust it, fix it, prove it.</p><p class="cs-row-text">Customers can rely on the values, correct the wrong ones and see whether search got better.</p></div>
+          <div><p class="cs-label"><span class="cs-k">Constraint / </span>Research</p><p class="cs-row-title">No customer research.</p><p class="cs-row-text">It was ruled out to hit the date, so I worked from what both companies already knew.</p></div>
+        </div>
+        <div class="cs-ledger-row">
+          <div><p class="cs-label"><span class="cs-k">Goal / </span>Business</p><p class="cs-row-title">Customers who stay.</p><p class="cs-row-text">Its value had to show up as retail customers who stay and use more, not as a one off sale.</p></div>
+          <div><p class="cs-label"><span class="cs-k">Constraint / </span>Two systems</p><p class="cs-row-title">Data lived on both sides.</p><p class="cs-row-text">Enrichment ran in the acquired platform. A screen could only promise what both sides could store.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">What we learned<span class="stop">.</span></h2>
+          <p class="cs-label">No customer research was allowed for the first version. These came from the integration offsite, weekly syncs with the acquired team, a review of their product and the team's taxonomy data.</p>
+        </div>
+        <ol class="cs-index is-plain">
+          <li class="cs-row"><p class="cs-row-title">Coverage always looked healthy.</p><p class="cs-row-text">The first version enforced an 80 percent minimum, so every number read well and nothing told a customer where to look.</p></li>
+          <li class="cs-row"><p class="cs-row-title">A deleted fix comes back.</p><p class="cs-row-text">In the acquired product a rejected value was deleted with no record. The next run could add it straight back and nobody would know.</p></li>
+          <li class="cs-row"><p class="cs-row-title">Confidence meant nothing yet.</p><p class="cs-row-text">The service returned 100 percent confidence for every value. Showing it would raise questions nobody could answer.</p></li>
+          <li class="cs-row"><p class="cs-row-title">Dozens of attributes, not hundreds.</p><p class="cs-row-text">The median product had 31 attributes and the largest had 57, from a query of the product taxonomy. One table could hold them all.</p></li>
+          <li class="cs-row"><p class="cs-row-title">Being found comes before being bought.</p><p class="cs-row-text">The team agreed success meant shoppers finding products. Sales could not yet be traced back to enrichment.</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">The first version<span class="stop">.</span></h2>
+      <p class="cs-p"><strong>At the integration offsite in New York I designed five screens and a clickable prototype, so the room could use the idea instead of looking at it.</strong> They run from the first time a customer meets the feature, through performance and a single attribute, to the catalogue and one product's attributes. Everything sat inside the dashboard's existing navigation and design system.</p>
+      <div class="plates" style="--cols:2">
+        <figure class="plate"><a class="plate-stage" href="assets/enrichment/v1/v1-landing-gaps.png"><img src="assets/enrichment/v1/v1-landing-gaps.png" alt="First version performance page. A coverage hero reads 91.5 percent of required attribute values filled, beside four count cards and a table of attributes by category sorted lowest coverage first." /></a><figcaption><strong>Performance.</strong> Where every visit starts. One coverage number leads and the table puts the weakest attribute at the top.</figcaption></figure>
+        <figure class="plate"><a class="plate-stage" href="assets/enrichment/v1/v1-product-page.png"><img src="assets/enrichment/v1/v1-product-page.png" alt="First version product page for a backpack, with its category and every generated attribute in required and optional tables." /></a><figcaption><strong>One product.</strong> Every attribute the AI added to it, required first and optional below. Read only, like the rest of the first version.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">Key decisions<span class="stop">.</span></h2>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 1</p>
+        <p class="cs-dq">Should every value show a confidence score<span class="stop">?</span></p>
+        <ol class="cs-dopts">
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">Keep it.</p><p class="cs-row-text">The acquired product showed one and an earlier walkthrough had agreed to keep it. With every value at 100 percent it told customers nothing.</p></li>
+          <li class="cs-dopt"><p class="cs-pick is-chosen">Chosen</p><p class="cs-row-title">Remove it for now.</p><p class="cs-row-text">Coverage carried the story instead. Confidence could come back once it meant something.</p></li>
+        </ol>
+        <p class="cs-dnote"><strong>Outcome.</strong> Removed from the first version in the October design review.</p>
+      </div>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 2</p>
+        <p class="cs-dq">What should coverage count<span class="stop">?</span></p>
+        <ol class="cs-dopts">
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">Every attribute.</p><p class="cs-row-text">Thorough on paper. But a product can carry hundreds of attributes, so the score would barely move and nobody could say where the line was.</p></li>
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">Counts, as the acquired product showed.</p><p class="cs-row-text">Found and not found side by side. Customers had to do the maths to see what was missing.</p></li>
+          <li class="cs-dopt"><p class="cs-pick is-chosen">Chosen</p><p class="cs-row-title">Required attributes, as a percentage.</p><p class="cs-row-text">Only the attributes that count towards the score, shown as a percentage beside the count. Every screen leads with the same number.</p></li>
+        </ol>
+        <p class="cs-dnote"><strong>Still open.</strong> Required only means an attribute counts towards the score, not that a customer must have it. My director and I put the word into the language testing for the research.</p>
+      </div>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 3</p>
+        <p class="cs-dq">What do we show when the customer cannot fix it<span class="stop">?</span></p>
+        <ol class="cs-dopts">
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">Leave the problems out.</p><p class="cs-row-text">Products with no attributes or no category point at a problem. In a read only screen nobody could act on them.</p></li>
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">Click through to the products.</p><p class="cs-row-text">The acquired product filtered its products when you clicked an attribute. Here it would end at a list nobody could edit and the service could not filter that way yet.</p></li>
+          <li class="cs-dopt"><p class="cs-pick is-chosen">Chosen</p><p class="cs-row-title">Show them and say who can fix it.</p><p class="cs-row-text">The numbers stay and a tooltip points to the customer success manager, who can rerun enrichment. Early customers were set up by hand, so their manager would already know.</p></li>
+        </ol>
+        <p class="cs-dnote"><strong>Outcome.</strong> Agreed with the front end engineer the week the build was due. Fixing it properly became the first gap for the next version.</p>
+      </div>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 4</p>
+        <p class="cs-dq">What do we cut to hit the date<span class="stop">?</span></p>
+        <ol class="cs-dopts">
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">Keep everything on the table.</p><p class="cs-row-text">The acquired product's activity log and generated titles and descriptions, plus the coverage chart in my early screens.</p></li>
+          <li class="cs-dopt"><p class="cs-pick is-chosen">Chosen</p><p class="cs-row-title">Only what both sides could store.</p><p class="cs-row-text">The activity log and generated content waited for the next version. Only the latest run was kept, so coverage over time became one number for today.</p></li>
+        </ol>
+        <p class="cs-dnote"><strong>Outcome.</strong> The activity log and coverage over time both came back as gaps for the next version.</p>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side"><h2 class="cs-section-label">Friction<span class="stop">.</span> How big should the next version be<span class="stop">?</span></h2></div>
+        <ol class="cs-index is-plain">
+          <li class="cs-row"><p class="cs-row-title">My first plan.</p><ul class="cs-row-list"><li>Product data quality for the next three to five years</li><li>Every area enrichment touches, from search gaps to onboarding</li><li>No single user named</li></ul></li>
+          <li class="cs-row"><p class="cs-row-title">The pushback.</p><ul class="cs-row-list"><li>Too broad to plan or fund</li><li>Name one user and one business reason</li><li>Work to a horizon of months, not years</li></ul></li>
+          <li class="cs-row"><p class="cs-row-title">What I changed.</p><ul class="cs-row-list"><li>One year, existing retail customers only</li><li>One goal, enrichment at quality, not speed</li><li>Sixteen gaps ranked by what stands in the way</li></ul></li>
+        </ol>
+      </div>
+      <p class="cs-p"><strong>The cut made the work sharper, not smaller.</strong> Ten of the sixteen gaps were marked do now, led by editing and rejecting values. The other six were marked learn more first, because they needed evidence we did not have yet.</p>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 5</p>
+        <p class="cs-dq">What happens when someone rejects a value<span class="stop">?</span></p>
+        <ol class="cs-dopts">
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">Delete it, as the acquired product did.</p><p class="cs-row-text">Quick. But the next run could put it straight back and there was no record of who removed it or why.</p></li>
+          <li class="cs-dopt"><p class="cs-pick is-chosen">Chosen</p><p class="cs-row-title">Hide it in place.</p><p class="cs-row-text">The value stays on the page as hidden, with who, when and why. It can be shown again and a rerun never undoes a person's fix.</p></li>
+        </ol>
+        <p class="cs-dnote"><strong>This one was a proposal for the next version.</strong> My director agreed it as the direction. Storing a person's override did not exist on the Algolia side yet, so taking it to engineering was the next step.</p>
+        <div class="plates">
+          <figure class="plate"><a class="plate-stage" href="assets/enrichment/v2-hidden-in-place.png"><img src="assets/enrichment/v2-hidden-in-place.png" alt="Prototype product record with the customer's own attributes beside enriched ones and hidden values listed with who hid them, when and why." /></a><figcaption><strong>Proposed.</strong> One table, the customer's own attributes beside enriched ones and hidden values kept in place with the reason. Wireframe prototype.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">Where it landed<span class="stop">.</span></h2>
+      <div class="cs-stats" style="--stats:3">
+        <div class="cs-stat"><p class="cs-stat-num">5</p><p class="cs-stat-text">First version screens, designed at the offsite and signed off</p></div>
+        <div class="cs-stat"><p class="cs-stat-num">16</p><p class="cs-stat-text">Gaps ranked for the next version, 10 of them marked do now</p></div>
+        <div class="cs-stat"><p class="cs-stat-num">10</p><p class="cs-stat-text">Screens in the vision, from a search that found nothing to proof that it now finds something</p></div>
+      </div>
+      <p class="cs-p"><strong>The first version is in private beta with a handful of enterprise customers.</strong> For the first time a customer can see what enrichment added, in the dashboard they already use.</p>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">Limitations and lessons<span class="stop">.</span></h2>
+        </div>
+        <ol class="cs-index">
+          <li class="cs-row"><p class="cs-label">It worked</p><p class="cs-row-title">One view inside Algolia.</p><p class="cs-row-text">Two products became one place in the dashboard, built to a hard date with no research.</p></li>
+          <li class="cs-row"><p class="cs-label">Where it falls short</p><p class="cs-row-title">A separate space.</p><p class="cs-row-text">It repeats much of the index page. My director and I agreed enrichment belongs there, beside a customer's own attributes. It has no owner yet.</p></li>
+          <li class="cs-row"><p class="cs-label">With more time</p><p class="cs-row-title">Test the fixes first.</p><p class="cs-row-text">Hide in place and one table with gaps first were ready for sessions with merchandisers when I left.</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">Where I was taking it next<span class="stop">.</span></h2>
+      <p class="cs-lead">The first version answered what the AI added. I wanted the whole loop. A search that found nothing, the products that could have answered it, a run you approve and proof that it worked.</p>
+
+      <div class="cs-split cs-research">
+        <div class="cs-split-side">
+          <h3 class="cs-step-title">Research to set the direction<span class="stop">.</span></h3>
+          <p class="cs-split-lead">The first version had no customer research. For what came next I planned a research programme with my director, who leads UX research and ran it herself.</p>
+          <p class="cs-label">Seven studies from 30 November to 3 March. The first launched in the week of 30 November and findings were due in February.</p>
+        </div>
+        <ol class="cs-index">
+          <li class="cs-row"><p class="cs-label">Survey of 30 retailers</p><p class="cs-row-title">A benchmark of the first version.</p><p class="cs-row-text">A baseline for everything after it, taken before anything changed.</p></li>
+          <li class="cs-row"><p class="cs-label">12 sessions</p><p class="cs-row-title">Against the competition.</p><p class="cs-row-text">How two competing search providers handle enrichment, tested with their branding removed.</p></li>
+          <li class="cs-row"><p class="cs-label">20 interviews</p><p class="cs-row-title">Across the product.</p><p class="cs-row-text">Where enrichment meets ranking, the index, merchandising and the AI assistant.</p></li>
+          <li class="cs-row"><p class="cs-label">Concept test, 10</p><p class="cs-row-title">Control and provenance.</p><p class="cs-row-text">Who can change a value, where it came from and who can see that. Planned around my clickable prototype.</p></li>
+          <li class="cs-row"><p class="cs-label">Concept test, 8</p><p class="cs-row-title">Trust and escalation.</p><p class="cs-row-text">What makes a value believable and what should happen when it is not. It put confidence scores back on the table as a question to test.</p></li>
+          <li class="cs-row"><p class="cs-label">8 interviews and a survey of 40</p><p class="cs-row-title">Measuring success.</p><p class="cs-row-text">Agree what success means before claiming it.</p></li>
+          <li class="cs-row"><p class="cs-label">20 interviews and a survey of 120</p><p class="cs-row-title">Beyond fashion.</p><p class="cs-row-text">Retail, B2B, marketplaces and media. The acquired service handled fashion far better than other categories.</p></li>
+        </ol>
+      </div>
+      <p class="cs-p"><strong>The vision below is what I wanted those studies to test.</strong> It starts from the questions they were set up to answer, what shoppers could not find, whether people trust a value and how anyone proves it worked.</p>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 6</p>
+        <p class="cs-dq">Where should the journey start<span class="stop">?</span></p>
+        <ol class="cs-dopts">
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">The catalogue.</p><p class="cs-row-text">Familiar. But it starts from what you have, not from what shoppers could not find.</p></li>
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">A run as the object.</p><p class="cs-row-text">Good for approving and watching. Nobody wakes up wanting to start a run.</p></li>
+          <li class="cs-dopt"><p class="cs-pick is-chosen">Chosen</p><p class="cs-row-title">A brief built from failing searches.</p><p class="cs-row-text">The front door. The run sits behind it to approve and watch. The catalogue shows the result.</p></li>
+        </ol>
+      </div>
+
+      <div class="cs-step">
+        <p class="cs-step-num">Step 1</p>
+        <h3 class="cs-step-title">It starts from what shoppers could not find<span class="stop">.</span></h3>
+        <p class="cs-step-text">The brief arrives by email, Slack or in the product. It says how many searches found nothing last week and how many your own products could have answered.</p>
+      </div>
+      <div class="cs-explore">
+        <div class="cs-shot"><div class="cs-shot-frame"><img src="assets/enrichment/explore/brief.png" alt="Brief page. Last week 2,914 searches found nothing and your products could have answered 1,872 of them, with the search terms listed and a dot field of where the catalogue is thin." width="1440" height="1235" loading="lazy" /></div></div>
+        <div class="cs-explore-side">
+          <h4>The front door. A short note in plain words that starts from what shoppers could not find and then says what would fix it.</h4>
+          <div class="cs-explore-block">
+            <p class="cs-label">Key decisions</p>
+            <ol>
+              <li><strong>Lead with shoppers, not the feature.</strong> The headline counts searches that found nothing before it mentions enrichment.</li>
+              <li><strong>Offer real examples first.</strong> The first click is to judge five enriched products, not to set anything up.</li>
+              <li><strong>Reach people where they work.</strong> The same brief arrives by email, in Slack and in the product.</li>
+            </ol>
+          </div>
+          <div class="cs-explore-block">
+            <p class="cs-label">Why</p>
+            <p>Nobody wakes up wanting to start a run. A brief gives a reason in words about shoppers, so nobody has to go and find a feature.</p>
+          </div>
+          <div class="cs-explore-block">
+            <p class="cs-label">Explore the page</p>
+            <ol class="cs-areas">
+              <li data-k="Headline" data-box="9.03,10.17,49.17,18.61" data-img="assets/enrichment/explore/brief-1@2x.png" data-alt="Headline. Last week 2,914 searches on your site found nothing and your products could have answered 1,872 of them.">
+                <button type="button"><span class="cs-n">1</span><span class="cs-area-title">It starts with shoppers.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The headline counts the searches that found nothing last week and how many of them this catalogue could have answered.</p><p><strong>The gap reads as lost searches, not empty fields.</strong></p></div>
+              </li>
+              <li data-k="Searches" data-box="61.25,7.29,29.72,50.57" data-img="assets/enrichment/explore/brief-2@2x.png" data-alt="What shoppers asked for. Search terms that returned nothing, each with the missing attribute that would have answered it.">
+                <button type="button"><span class="cs-n">2</span><span class="cs-area-title">Every search tied to an attribute.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The list shows what shoppers asked for and which missing attribute would have answered it.</p></div>
+              </li>
+              <li data-k="Offer" data-box="9.03,37.18,49.17,17.91" data-img="assets/enrichment/explore/brief-3@2x.png" data-alt="Five enriched trainers to judge, two buttons and the time, cost and undo stated underneath.">
+                <button type="button"><span class="cs-n">3</span><span class="cs-area-title">Five products already enriched.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The first click is to judge real examples from the customer's own catalogue.</p><p>Time, cost and undo are stated before anything is asked of the user. Their own values never change.</p></div>
+              </li>
+              <li data-k="Reach" data-box="9.03,84.6,81.94,11.99" data-img="assets/enrichment/explore/brief-4@2x.png" data-alt="How this brief reached you. The same brief as an email, a Slack message and a notice inside Algolia.">
+                <button type="button"><span class="cs-n">4</span><span class="cs-area-title">It reaches people where they work.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The same brief goes out by email, in Slack and inside Algolia.</p><p>In the product it waits on the home page until it is read or dismissed.</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="plates" style="--cols:2">
+        <figure class="plate is-full">
+          <a class="plate-stage" href="assets/enrichment/vision/04-sample.png"><img src="assets/enrichment/vision/04-sample.png" alt="Five enriched trainers to judge. Each value says where it came from. One closure value is held back because the photo shows laces and the description says slip on." /></a>
+          <figcaption><strong>Nothing changes until you say so.</strong> Five products are enriched first, free. Every value says where it came from, a photo or a line of your description. Where the two disagree the value is held back.</figcaption>
+        </figure>
+        <figure class="plate is-full">
+          <a class="plate-stage" href="assets/enrichment/vision/05-cost.png"><img src="assets/enrichment/vision/05-cost.png" alt="Approval step leading with plus 1,872 more searches a week should find products, with the price and spending cap in a receipt on the right." /></a>
+          <figcaption><strong>Lead with the gain, keep the price in the receipt.</strong> My first pass led with the cost. A big price up front works against the decision, so the screen leads with the predicted gain as a range and caps the spend.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-step">
+        <p class="cs-step-num">Step 2</p>
+        <h3 class="cs-step-title">The product photo is the evidence<span class="stop">.</span></h3>
+        <p class="cs-step-text">Every value the AI found points at the part of the shoe it describes and says where it came from, a photo or a line of the description.</p>
+      </div>
+      <div class="cs-explore">
+        <div class="cs-shot"><div class="cs-shot-frame"><img src="assets/enrichment/explore/product.png" alt="Product page. A red trainer on a dark stage with callouts for each enriched value, beside a panel listing each value with its evidence." width="1440" height="1013" loading="lazy" /></div></div>
+        <div class="cs-explore-side">
+          <h4>Where the result shows up on a single product. In the prototype the trainer is a real 3D model that can be turned and the callouts follow it.</h4>
+          <div class="cs-explore-block">
+            <p class="cs-label">Key decisions</p>
+            <ol>
+              <li><strong>Point at the product itself.</strong> Each enriched value is a callout on the photo, so the claim and the evidence sit together.</li>
+              <li><strong>Evidence instead of a score.</strong> Each value says where it came from. There is no confidence score.</li>
+              <li><strong>Keep the customer's own values apart.</strong> They sit in their own block and are locked.</li>
+            </ol>
+          </div>
+          <div class="cs-explore-block">
+            <p class="cs-label">Why</p>
+            <p>In the first version a value was a cell in a table. The product photo is the evidence, so it gets the stage.</p>
+          </div>
+          <div class="cs-explore-block">
+            <p class="cs-label">Explore the page</p>
+            <ol class="cs-areas">
+              <li data-k="Stage" data-box="1.2,5.73,67.4,73.84" data-img="assets/enrichment/explore/product-1@2x.png" data-alt="The trainer on a dark stage with solid callouts for enriched values and dashed callouts for values that could be added.">
+                <button type="button"><span class="cs-n">1</span><span class="cs-area-title">Callouts on the product.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>Each enriched value points at the part of the product it describes.</p><p>Dashed callouts are things Algolia can see but has not been asked to enrich.</p></div>
+              </li>
+              <li data-k="Values" data-box="67.92,35.07,29.17,37.58" data-img="assets/enrichment/explore/product-3@2x.png" data-alt="Enriched values listed with their evidence, such as seen in photo 1 or a quote from the description.">
+                <button type="button"><span class="cs-n">2</span><span class="cs-area-title">Values with their evidence.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>Each value says where it came from, a photo, the text or both. Hovering a row lights up its callout.</p><p>Each value can be edited or hidden.</p></div>
+              </li>
+              <li data-k="Yours" data-box="67.92,72.26,29.17,11.96" data-img="assets/enrichment/explore/product-4@2x.png" data-alt="Yours, never changed. Brand, colour, gender and sizes in a locked block.">
+                <button type="button"><span class="cs-n">3</span><span class="cs-area-title">Yours, never changed.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The customer's own values sit apart and are locked. Enrichment only ever adds.</p></div>
+              </li>
+              <li data-k="Next run" data-box="67.92,83.43,29.17,10.02" data-img="assets/enrichment/explore/product-2@2x.png" data-alt="Two more things we can see, pattern and toe shape, with a link to add them to the next run.">
+                <button type="button"><span class="cs-n">4</span><span class="cs-area-title">What could be added.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>Two more attributes the AI can already see, offered for the next run instead of added without asking.</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="plates">
+        <figure class="plate is-full">
+          <a class="plate-stage" href="assets/enrichment/vision/10-proof.png"><img src="assets/enrichment/vision/10-proof.png" alt="Impact page. 1,808 fewer searches end with nothing every week, with a chart dropping after Run 1 and a note on what the numbers cannot tell you yet." /></a>
+          <figcaption><strong>Prove it and say what it cannot tell you yet.</strong> The result sits against the prediction. Sales need an A/B test, so the page says so.</figcaption>
+        </figure>
+      </div>
+
+      <p class="cs-next">&rarr; Full story and decisions in an interview</p>
+    </div>
+
+  </div>
+
+<!-- footer -->
+  <footer class="site-footer">
+    <p class="footer-name">Adam Males<span class="stop">.</span></p>
+    <ul class="footer-links">
+      <li><a class="arrow-link" href="resume.html"><span class="arrow-link-label">Resume</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="mailto:adammales@me.com"><span class="arrow-link-label">Email</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="https://www.linkedin.com/in/adam-males" target="_blank" rel="noopener"><span class="arrow-link-label">LinkedIn</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    </ul>
+  </footer>
+<!-- /footer -->
+
+  <dialog class="cs-zoom" aria-labelledby="cs-zoom-title">
+    <div class="cs-zoom-img"><img alt="" /></div>
+    <div class="cs-zoom-body">
+      <p class="cs-label cs-zoom-k"></p>
+      <p class="cs-zoom-title" id="cs-zoom-title"></p>
+      <div class="cs-zoom-copy"></div>
+    </div>
+    <div class="cs-zoom-bar">
+      <button type="button" data-prev>&larr; Previous</button>
+      <span class="cs-zoom-count"></span>
+      <span><button type="button" data-next>Next &rarr;</button> <button type="button" data-close>Close</button></span>
+    </div>
+  </dialog>
+
+  <script src="assets/plate.js?v=2"></script>
+  <script src="assets/case-study.js"></script>
+  <script src="assets/enrichment/3d/product-3d.js"></script>
+  <script src="assets/smooth-scroll.js"></script>
+</body>
+</html>
