@@ -14,7 +14,7 @@
   <title>Adam Males — Design System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css" />
   <style>
     .ds-wrap {
@@ -26,7 +26,7 @@
       .ds-wrap { padding-left: 48px; padding-right: 48px; }
     }
     .ds-kicker {
-      font-family: var(--mono);
+      font-family: var(--font);
       font-size: 13px;
       line-height: 1.6;
       color: var(--ink-2);
@@ -48,11 +48,11 @@
       gap: 20px 16px;
     }
     .swatch-grid + .ds-group { margin-top: 40px; }
-    .ds-group { margin: 0 0 12px; font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+    .ds-group { margin: 0 0 12px; font-family: var(--font); font-size: 13px; color: var(--ink-2); }
     .swatch-block { height: 72px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
     .ds-wrap .work-list > li { margin: 0; }
     .swatch-name { margin-top: 10px; font-size: 16px; font-weight: 700; }
-    .swatch-value { font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+    .swatch-value { font-family: var(--font); font-size: 13px; color: var(--ink-2); margin-top: 2px; }
     .type-row {
       display: grid;
       grid-template-columns: 180px minmax(0, 1fr);
@@ -62,7 +62,7 @@
       border-top: 1px solid var(--hair);
     }
     .type-row:first-of-type { border-top: 2px solid var(--line); }
-    .type-meta { font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+    .type-meta { font-family: var(--font); font-size: 13px; line-height: 1.5; color: var(--ink-2); }
     .type-display {
       font-family: var(--display);
       font-weight: 800;
@@ -73,7 +73,7 @@
     }
     .type-body { margin: 0; font-size: 18px; line-height: 1.6; }
     .type-title { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
-    .type-mono { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+    .type-mono { margin: 0; font-family: var(--font); font-size: 13px; color: var(--ink-2); }
     .ds-hero-sample {
       background: var(--hero-bg);
       color: var(--hero-ink);
@@ -124,7 +124,7 @@
 
     <section class="ds-section">
       <h2 class="ds-label">Type<span class="stop">.</span></h2>
-      <p class="ds-note">Gabarito extra bold for headings. Onest for everything you read. JetBrains Mono for years and meta. A heading ends with an accent stop. A separator dot is the same colour.</p>
+      <p class="ds-note">Gabarito extra bold for headings. Onest for everything you read. Onest with even-width figures for years and meta. The background glyph field and the decoding stop use the same Onest glyphs. A heading ends with an accent stop. A separator dot is the same colour.</p>
       <div class="type-row">
         <p class="type-meta">Display<br>Gabarito 800</p>
         <p class="type-display">Selected work<span class="stop">.</span></p>
@@ -138,7 +138,7 @@
         <p class="type-body">Product designer who makes complex, invisible systems make sense to the people who depend on them.</p>
       </div>
       <div class="type-row">
-        <p class="type-meta">Meta<br>JetBrains Mono 13px</p>
+        <p class="type-meta">Meta<br>Onest 13px, tabular figures</p>
         <p class="type-mono">2026</p>
       </div>
       <div class="type-row">
