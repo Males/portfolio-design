@@ -10,7 +10,6 @@
   --accent: #4B42FF;
   --font: "Onest", "Helvetica Neue", Arial, sans-serif;
   --display: "Gabarito", "Arial Black", "Helvetica Neue", Arial, sans-serif;
-  --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --ph: min(436px, calc((100vw - 120px) / 2.4));
   --gut: max(24px, env(safe-area-inset-left, 0px));
   --gut-r: max(24px, env(safe-area-inset-right, 0px));
@@ -44,7 +43,7 @@ strong { font-weight: 700; }
 .top, .cs-nav { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 28px; font-size: 16px; }
 
 /* headline block */
-.meta, .cs-eyebrow, .rh-eyebrow { font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--ink-2); margin-top: 64px; }
+.meta, .cs-eyebrow, .rh-eyebrow { font-family: var(--font); font-size: 13px; line-height: 1.6; color: var(--ink-2); margin-top: 64px; }
 .cs-eyebrow { font-family: var(--font); font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--ink); }
 .cs-eyebrow a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 h1, .cs-title, .hero-name, .rh-name { font-family: var(--display); font-size: clamp(46px, 11vw, 132px); line-height: 0.9; font-weight: 800; letter-spacing: -0.05em; margin: 20px 0 0; text-wrap: balance; }
@@ -90,7 +89,7 @@ h2 + .group { margin-top: 0; }
   background: var(--hero-bg);
   color: var(--hero-ink);
   overflow: hidden;
-  transform-origin: center center;
+  position: relative;
 }
 .hero-intro {
   display: flex;
@@ -209,18 +208,15 @@ h2 + .group { margin-top: 0; }
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .hero {
-      animation: hero-away linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 50%;
-    }
-  }
-}
-@keyframes hero-away {
-  to { transform: translateY(-32px) scale(0.965); border-radius: 28px; }
-}
+/* hero glyph field: a canvas behind the copy, drawn by assets/hero-glyphs.js */
+.hero > * { position: relative; z-index: 1; }
+.hero > .hero-field { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* decoding stop: the real full stop keeps its place, the glyphs are drawn over it */
+.stop.g { position: relative; }
+.stop.g::after { content: attr(data-g); position: absolute; left: 0; bottom: 0; font-family: var(--font); font-weight: 700; font-size: .5em; line-height: 1; letter-spacing: 0; white-space: nowrap; pointer-events: none; }
+.stop.g.dec { color: transparent; }
+.stop.g.dec::after { color: var(--accent); }
 
 /* standalone links: underline draws in, arrow nudges right */
 .arrow-link {
@@ -276,7 +272,7 @@ a.work-row:hover { background: var(--ink); color: var(--bg); }
 .work-title { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
 .work-company { font-size: 16px; line-height: 1.5; color: var(--ink-2); transition: color .4s cubic-bezier(.7, 0, .2, 1); }
 a.work-row:hover .work-company { color: var(--bg); }
-.work-year { font-family: var(--mono); font-size: 13px; color: var(--ink-2); flex-shrink: 0; transition: color .4s cubic-bezier(.7, 0, .2, 1); }
+.work-year { font-family: var(--font); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-2); flex-shrink: 0; transition: color .4s cubic-bezier(.7, 0, .2, 1); }
 a.work-row:hover .work-year { color: var(--bg); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   a.work-row:hover .work-main { transform: translateX(8px); }
@@ -351,7 +347,7 @@ a.work-row:hover .work-year { color: var(--bg); }
 /* planned image slot, shown until the real figure exists */
 .cs-ph { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; padding: 32px; border: 2px dashed var(--line); background: repeating-linear-gradient(45deg, transparent 0 10px, var(--hair) 10px 11px); }
 .cs-ph p { max-width: 440px; background: var(--bg); padding: 12px 16px; font-size: 16px; line-height: 1.5; color: var(--ink-2); text-align: center; }
-.cs-ph-tag { display: block; font-family: var(--mono); font-size: 13px; color: var(--ink); margin-bottom: 4px; }
+.cs-ph-tag { display: block; font-family: var(--font); font-size: 13px; color: var(--ink); margin-bottom: 4px; }
 @media (max-width: 480px) { .cs-ph { aspect-ratio: 4 / 3; padding: 16px; } }
 
 /* figures run wider than the text column, up to the page column */
@@ -363,7 +359,7 @@ a.work-row:hover .work-year { color: var(--bg); }
 @media (max-width: 480px) { .cs-fig-wide { display: none; } .cs-fig-narrow { display: block; max-width: 300px; margin: 0 auto; } }
 .cs-figure-zoom { position: relative; display: block; text-decoration: none; }
 .cs-figure-zoom:hover { background: none; }
-.cs-figure-zoom-hint { position: absolute; right: 12px; bottom: 12px; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 13px; padding: 4px 10px; }
+.cs-figure-zoom-hint { position: absolute; right: 12px; bottom: 12px; background: var(--ink); color: var(--bg); font-family: var(--font); font-size: 13px; padding: 4px 10px; }
 .cs-figure-zoom:hover .cs-figure-zoom-hint, .cs-figure-zoom:focus-visible .cs-figure-zoom-hint { background: var(--ink-2); }
 
 /* ─── RESUME ───────────────────────────────────────────── */
@@ -380,7 +376,7 @@ a.work-row:hover .work-year { color: var(--bg); }
 .exp-entry + .exp-entry { border-top: 1px solid var(--hair); padding-top: 40px; margin-top: 40px; }
 .exp-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 20px; }
 .exp-company { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
-.exp-dates { font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+.exp-dates { font-family: var(--font); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
 .exp-role { font-weight: 700; font-size: 18px; margin-top: 8px; }
 .exp-context { font-size: 16px; color: var(--ink-2); margin: 2px 0 16px; }
 .exp-bullets { list-style: none; }
@@ -391,7 +387,7 @@ a.work-row:hover .work-year { color: var(--bg); }
 .aside-label { font-weight: 800; font-size: 18px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--hair); }
 .aside-list { list-style: none; }
 .aside-list li { font-size: 16px; line-height: 1.5; padding: 5px 0; }
-.aside-list li em { font-style: normal; font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+.aside-list li em { font-style: normal; font-family: var(--font); font-size: 13px; color: var(--ink-2); }
 .edu-item { padding: 6px 0; }
 .edu-school { font-weight: 700; font-size: 16px; }
 .edu-degree { font-size: 16px; color: var(--ink-2); }
