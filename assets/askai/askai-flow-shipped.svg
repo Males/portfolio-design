@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-askai-shipped" viewBox="0 0 1595 310" width="1595" height="310" role="img" aria-labelledby="fig-askai-shipped-t fig-askai-shipped-d">
+  <title id="fig-askai-shipped-t">The guided Ask AI setup as built</title>
+  <desc id="fig-askai-shipped-d">One path from the Ask AI landing page through the terms of use and three numbered steps, add domains, configure the model and define the assistant behaviour from a template or from scratch, to the created assistant and its analytics.</desc>
+  <style>#fig-askai-shipped text { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }</style>
+  <defs><marker id="fig-askai-shipped-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#616161"/></marker></defs>
+  <rect width="1595" height="310" fill="#F4F4F0"/>
+  <path d="M193,155 H230" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
+  <path d="M388,155 H425" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
+  <path d="M583,155 H620" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
+  <path d="M778,155 H815" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
+  <path d="M973,155 H994 V90 H1013" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
+  <path d="M973,155 H994 V220 H1013" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
+  <path d="M1165,90 H1186 V155 H1205" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
+  <path d="M1165,220 H1186 V155 H1205" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
+  <path d="M1363,155 H1400" fill="none" stroke="#616161" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#fig-askai-shipped-a)"/>
+  <rect x="37" y="107" width="156" height="96" fill="#EAEAE6"/>
+  <text x="115" y="150" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Ask AI landing</text>
+  <text x="115" y="172" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">page</text>
+  <rect x="232" y="107" width="156" height="96" fill="#EAEAE6"/>
+  <text x="310" y="161" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Terms of use</text>
+  <rect x="427" y="107" width="156" height="96" fill="#EAEAE6"/>
+  <text x="505" y="150" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Step 1 of 3.</text>
+  <text x="505" y="172" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Add domains</text>
+  <rect x="622" y="107" width="156" height="96" fill="#EAEAE6"/>
+  <text x="700" y="140" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Step 2 of 3.</text>
+  <text x="700" y="161" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Configure model</text>
+  <text x="700" y="182" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">and settings</text>
+  <rect x="817" y="107" width="156" height="96" fill="#EAEAE6"/>
+  <text x="895" y="129" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Step 3 of 3.</text>
+  <text x="895" y="150" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">Define</text>
+  <text x="895" y="172" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">assistant</text>
+  <text x="895" y="193" font-size="17" font-weight="600" fill="#181818" text-anchor="middle">behaviour</text>
+  <rect x="1015" y="62" width="150" height="56" rx="28" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
+  <text x="1090" y="85" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Start with</text>
+  <text x="1090" y="107" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">template</text>
+  <rect x="1015" y="192" width="150" height="56" rx="28" fill="#FFFFFF" stroke="#E0E0DE" stroke-width="1.6"/>
+  <text x="1090" y="226" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Create new</text>
+  <rect x="1207" y="107" width="156" height="96" fill="#EAEAE6"/>
+  <text x="1285" y="140" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Assistant</text>
+  <text x="1285" y="161" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">created, next</text>
+  <text x="1285" y="182" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">step shown</text>
+  <rect x="1402" y="107" width="156" height="96" fill="#EAEAE6"/>
+  <text x="1480" y="150" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">Assistant and</text>
+  <text x="1480" y="172" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">its analytics</text>
+</svg>
