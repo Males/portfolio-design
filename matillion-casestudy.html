@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI pipeline copilot — Adam Males</title>
+  <meta name="description" content="A prompt panel on Matillion's pipeline canvas. In private preview, average pipeline build time dropped 25 percent, against a target of 30." />
+  <meta property="og:title" content="AI pipeline copilot — Adam Males" />
+  <meta property="og:description" content="A prompt panel on Matillion's pipeline canvas. In private preview, average pipeline build time dropped 25 percent, against a target of 30." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css?v=2" />
+  <style>
+    :root { --mono: var(--font); --gap: 20px; --ease: cubic-bezier(.7, 0, .2, 1); }
+    /* 12 column grid, 20px gutters. Fixed width spans use --col, which only resolves against the content column. */
+    .cs-intro, .cs-body { --col: calc((100% - 11 * var(--gap)) / 12); }
+
+    /* header panel: contrast surface like the homepage hero, title sits at the bottom */
+    .cs-hero { min-height: 70svh; display: flex; flex-direction: column; background: var(--hero-bg); color: var(--hero-ink); padding-bottom: 40px; }
+    .cs-hero .cs-nav { width: 100%; padding-top: 24px; }
+    .cs-hero .cs-header { width: 100%; margin-top: auto; }
+    .cs-hero a:hover { background: var(--hero-ink); color: var(--hero-bg); }
+    .cs-hero .cs-eyebrow { color: inherit; }
+    .cs-hero .cs-title { font-size: clamp(52px, 10.3vw, 148px); line-height: 1.05; letter-spacing: -0.05em; }
+    .cs-title .stop { letter-spacing: 0; }
+    .cs-hero ::selection { background: var(--hero-ink); color: var(--hero-bg); }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .cs-hero { animation: hero-away linear both; animation-timeline: view(); animation-range: exit 0% exit 50%; transform-origin: center center; }
+      }
+    }
+    .cs-hero-fig { margin-top: 96px; aspect-ratio: 1120 / 860; overflow: hidden; border-radius: 24px; background: var(--mat); padding: 64px 26px 0; }
+    .cs-hero-fig img { width: 100%; height: auto; }
+    .cs-hero-fig.is-framed { aspect-ratio: auto; display: grid; place-items: center; padding: clamp(16px, 4vw, 56px); }
+    .cs-hero-fig.is-framed img { display: block; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.14); }
+    .cs-intro .cs-tldr { margin-top: 96px; max-width: calc(var(--col) * 9 + var(--gap) * 8); }
+    /* Case study blocks for the context led template, not yet in site.css. */
+
+    .cs-lead { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; max-width: 46rem; margin-bottom: 40px; }
+    .cs-label { font-family: var(--mono); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+    .cs-row-title { font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.12; letter-spacing: -0.025em; }
+    .cs-row-text { font-size: 16px; line-height: 1.5; color: var(--ink-2); margin-top: 6px; }
+
+    /* split index: heading and lead left, ruled rows right, like the home page lists */
+    .cs-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; margin: 0 0 40px; }
+    .cs-split > :first-child { grid-column: 1 / span 5; padding-right: var(--gap); }
+    .cs-split > :last-child { grid-column: 6 / span 7; }
+    .cs-split .cs-section-label { margin: 0; }
+    .cs-section-label, .cs-tldr-label { font-size: clamp(40px, 5.6vw, 64px); line-height: 1; letter-spacing: -0.045em; }
+    .cs-section-label .stop, .cs-tldr-label .stop { letter-spacing: 0; }
+    /* sections are separated by space, not rules */
+    .cs-body > .cs-section + .cs-section { padding-top: 160px; }
+    .cs-body::before { border-top: 0; margin-top: 104px; }
+    .cs-split-side { position: sticky; top: 32px; }
+    .cs-split-lead { font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; margin-top: 20px; max-width: 26rem; }
+    .cs-index { list-style: none; border-top: 2px solid var(--line); display: grid; grid-template-columns: subgrid; }
+    .cs-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 0; padding: 22px 0; border-bottom: 1px solid var(--hair); }
+    .cs-row > * { grid-column: 3 / -1; }
+    .cs-row > .cs-label { grid-column: 1 / span 2; grid-row: span 2; padding-top: 5px; }
+    .cs-index.is-plain .cs-row > * { grid-column: 1 / -1; }
+
+    /* ledger: each goal read against a constraint */
+    .cs-ledger { margin: 0 0 40px; }
+    .cs-ledger-head, .cs-ledger-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+    .cs-ledger-head { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .cs-ledger-head p { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+    .cs-ledger-row { padding: 22px 0; border-bottom: 1px solid var(--hair); }
+    .cs-ledger-row .cs-label { margin-bottom: 6px; }
+    .cs-k { display: none; }
+
+    .cs-row-list { list-style: none; margin-top: 8px; }
+    .cs-row-list li { font-size: 16px; line-height: 1.5; color: var(--ink-2); padding: 2px 0; }
+    .cs-split-side .cs-label { margin-top: 20px; max-width: 22rem; }
+
+    /* tiles: tinted cards for the meta strip and impact numbers */
+    .cs-meta { gap: var(--gap); background: none; padding-top: 0; }
+    .meta-item { background: var(--mat); border-radius: 20px; padding: 22px 24px 24px; min-height: 176px; display: flex; flex-direction: column; }
+    .meta-item .meta-value { margin-top: auto; padding-top: 32px; color: var(--ink); }
+    /* accent hover on the meta and impact cards */
+    .meta-item, .cs-stat { --ease: cubic-bezier(.7, 0, .2, 1); transition: background-color .45s var(--ease); }
+    .meta-item > *, .cs-stat > * { transition: color .45s var(--ease); }
+    .meta-item:hover, .cs-stat:hover { background: var(--accent); }
+    .meta-item:hover > *, .cs-stat:hover > * { color: #fff; }
+    @media (prefers-reduced-motion: reduce) { .meta-item, .cs-stat, .meta-item > *, .cs-stat > * { transition: none; } }
+    /* decision: a contrast card, question left, options right, the rejected option faded */
+    .cs-decision { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gap); margin: 40px 0 28px; padding: clamp(28px, 4vw, 48px); border-radius: 24px; background: var(--hero-bg); color: var(--hero-ink); }
+    .cs-decision > .cs-label, .cs-decision > .cs-dq { grid-column: 1 / span 5; }
+    .cs-decision > .cs-label { color: inherit; opacity: 0.6; }
+    .cs-decision ::selection { background: var(--hero-ink); color: var(--hero-bg); }
+    .cs-dq { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 4.2vw, 56px); line-height: 1; letter-spacing: -0.045em; margin-top: 8px; text-wrap: balance; }
+    .cs-dq .stop { letter-spacing: 0; }
+    .cs-dopts { grid-column: 7 / -1; grid-row: 1 / span 2; list-style: none; display: grid; gap: 32px; align-content: start; }
+    .cs-dopt .cs-row-title { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.08; letter-spacing: -0.03em; margin-top: 8px; }
+    .cs-dopt .cs-row-text { font-size: 17px; color: color-mix(in srgb, currentColor 72%, transparent); }
+    .cs-dopt.is-out { color: color-mix(in srgb, var(--hero-ink) 38%, transparent); }
+    .cs-pick { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; color: inherit; opacity: 0.75; }
+    .cs-pick::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; box-sizing: border-box; }
+    .cs-pick.is-chosen { opacity: 1; }
+    .cs-pick.is-chosen::before { border: 0; background: var(--accent); }
+
+    /* roadblock: proposal, pushback, resolution */
+    .cs-cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin: 0 0 28px; }
+    .cs-col .cs-label { padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+    .cs-col:nth-child(2) .cs-label { color: var(--ink); font-weight: 500; }
+    .cs-col ul { list-style: none; }
+    .cs-col li { padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: 16px; line-height: 1.5; }
+
+    /* impact numbers */
+    .cs-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0 0 40px; }
+    .cs-stat { background: var(--mat); border-radius: 20px; padding: 22px 24px 24px; min-height: 220px; display: flex; flex-direction: column; }
+    .cs-stat-num { font-family: var(--display); font-size: clamp(40px, 5vw, 64px); line-height: 1; font-weight: 800; letter-spacing: -0.05em; }
+    .cs-stat-text { font-size: 16px; line-height: 1.45; color: var(--ink-2); margin-top: auto; padding-top: 32px; }
+
+    .cs-quote { max-width: 46rem; margin: 0 0 40px; padding-left: 20px; border-left: 2px solid var(--line); }
+    .cs-quote p { font-size: 22px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; }
+    .cs-quote cite { display: block; font-style: normal; font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-top: 12px; }
+
+    /* tinted mat behind cards and images */
+    :root { --mat: #E7E6E0; }
+    :root[data-theme="dark"] { --mat: #1C1C1A; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mat: #1C1C1A; } }
+
+    /* next phase: two labelled steps, each a large shot then detail crops */
+    .cs-concept { margin: -24px 0 0; }
+    .cs-step { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: 120px; }
+    .cs-concept + .cs-step { margin-top: 72px; }
+    .cs-step-num { grid-column: 1 / -1; justify-self: start; font-size: 14px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 999px; padding: 4px 12px; }
+    .cs-step-title { grid-column: 1 / span 6; font-family: var(--display); font-weight: 800; font-size: clamp(32px, 4vw, 48px); line-height: 1.02; letter-spacing: -0.04em; margin-top: 16px; }
+    .cs-step-title .stop { letter-spacing: 0; }
+    .cs-step-text { grid-column: 7 / -1; align-self: end; font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+
+    /* explorable screen: the full screen held in place, numbered areas open a zoomed view */
+    .cs-explore { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; margin-top: 48px; }
+    .cs-shot { grid-column: 1 / span 7; position: sticky; top: 24px; background: var(--mat); border-radius: 24px; padding: 28px; }
+    .cs-shot-frame { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,.14); }
+    .cs-shot-frame > img { display: block; width: 100%; height: auto; }
+    .cs-explore-side { grid-column: 8 / -1; }
+    .cs-explore-side h4 { font-size: 19px; line-height: 1.5; font-weight: 400; }
+    .cs-explore-block { margin-top: 28px; }
+    .cs-explore-block > p:not(.cs-label) { font-size: 16px; line-height: 1.5; color: var(--ink-2); margin-top: 8px; }
+    .cs-explore-block ol { list-style: none; margin-top: 8px; }
+    .cs-explore-block ol li { font-size: 16px; line-height: 1.5; color: var(--ink-2); padding: 8px 0; border-bottom: 1px solid var(--hair); }
+    .cs-explore-block ol li strong { color: var(--ink); }
+    .cs-areas { list-style: none; margin-top: 8px; border-top: 2px solid var(--line); }
+    .cs-areas > li { border-bottom: 1px solid var(--hair); }
+    .cs-areas button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 28px 1fr 20px; gap: 12px; align-items: baseline; width: 100%; padding: 16px 0; transition: color .4s var(--ease); }
+    .cs-areas button:hover, .cs-areas button:focus-visible { color: var(--accent); }
+    .cs-areas button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .cs-area-title { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.15; letter-spacing: -0.025em; }
+    .cs-area-go { color: var(--ink-2); }
+    .cs-area-body { display: none; }
+    .cs-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; transform: translateY(3px); }
+    .cs-hs { position: absolute; padding: 0; cursor: pointer; border: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 10px; background: transparent; transition: border-color .4s var(--ease), background-color .4s var(--ease); }
+    .cs-hs:hover, .cs-hs:focus-visible, .cs-hs.is-on { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); outline: none; }
+    .cs-hs .cs-n { position: absolute; top: -14px; left: -14px; width: 28px; height: 28px; font-size: 13px; transform: none; box-shadow: 0 0 0 4px var(--mat); }
+    .cs-hs .cs-n::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); z-index: -1; animation: cs-beacon 2.4s var(--ease) infinite; }
+    .cs-hs.is-pin-end .cs-n { left: auto; right: -14px; top: 50%; margin-top: -14px; }
+    @keyframes cs-beacon { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(2.2); opacity: 0; } }
+
+    dialog.cs-zoom { border: 0; padding: 0; margin: auto; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); border-radius: 24px; background: var(--bg); color: var(--ink); overflow: auto; opacity: 0; transform: translateY(16px) scale(.97); transition: opacity .45s var(--ease), transform .45s var(--ease), overlay .45s allow-discrete, display .45s allow-discrete; }
+    dialog.cs-zoom[open] { opacity: 1; transform: none; }
+    @starting-style { dialog.cs-zoom[open] { opacity: 0; transform: translateY(16px) scale(.97); } }
+    dialog.cs-zoom::backdrop { background: rgba(10,10,10,0); transition: background-color .45s var(--ease), overlay .45s allow-discrete, display .45s allow-discrete; }
+    dialog.cs-zoom[open]::backdrop { background: rgba(10,10,10,.72); }
+    @starting-style { dialog.cs-zoom[open]::backdrop { background: rgba(10,10,10,0); } }
+    .cs-zoom-img { background: var(--mat); padding: 40px; display: flex; justify-content: center; }
+    .cs-zoom-img img { display: block; max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.14); }
+    .cs-zoom-body { padding: 28px 40px 28px; }
+    .cs-zoom-title { font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1.1; letter-spacing: -0.03em; margin-top: 6px; }
+    .cs-zoom-copy { margin-top: 12px; max-width: 40rem; }
+    .cs-zoom-copy p { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+    .cs-zoom-copy p + p { margin-top: 12px; }
+    .cs-zoom-copy strong { color: var(--ink); }
+    .cs-zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 40px 32px; }
+    .cs-zoom-bar button { font: inherit; font-size: 15px; border: 1px solid var(--hair); background: none; color: var(--ink); border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: background-color .4s var(--ease), color .4s var(--ease); }
+    .cs-zoom-bar button:hover { background: var(--ink); color: var(--bg); }
+    .cs-zoom-count { font-size: 14px; color: var(--ink-2); }
+    @media (prefers-reduced-motion: reduce) { .cs-hs .cs-n::after { animation: none; } dialog.cs-zoom, dialog.cs-zoom::backdrop { transition: none; } }
+
+    /* decision cards: supporting note and figures */
+    .cs-dnote { grid-column: 7 / -1; margin-top: 32px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-size: 17px; line-height: 1.55; }
+    .cs-decision > .cs-figure { grid-column: 1 / -1; margin: 48px 0 0; }
+    .cs-decision > .cs-figure img { border: 0; border-radius: 8px; }
+    .cs-decision > .cs-figure figcaption { color: inherit; opacity: 0.7; }
+
+    @media (max-width: 900px) {
+      .cs-stats { grid-template-columns: 1fr 1fr; }
+      .cs-shot, .cs-explore-side { grid-column: 1 / -1; position: static; }
+      .cs-shot { padding: 16px; border-radius: 16px; }
+      .cs-explore-side { margin-top: 32px; }
+      .cs-hs .cs-n { width: 20px; height: 20px; font-size: 11px; top: 4px; left: 4px; box-shadow: none; }
+      .cs-hs.is-pin-end .cs-n { left: auto; right: 4px; top: 50%; margin-top: -10px; }
+      .cs-zoom-img { padding: 16px; }
+      .cs-zoom-body, .cs-zoom-bar { padding-left: 20px; padding-right: 20px; }
+      .cs-zoom-count { display: none; }
+      .cs-zoom-bar button { white-space: nowrap; padding: 8px 14px; }
+    }
+    @media (max-width: 720px) {
+      .cs-step { margin-top: 88px; }
+      .cs-step-title, .cs-step-text, .cs-dnote { grid-column: 1 / -1; }
+      .cs-step-text { margin-top: 12px; }
+      .cs-decision > .cs-figure { margin-top: 32px; }
+      .cs-cols3 { grid-template-columns: 1fr; gap: 28px; }
+      .cs-split { grid-template-columns: 1fr; gap: 28px; }
+      .cs-split > :first-child, .cs-split > :last-child { grid-column: 1 / -1; padding-right: 0; }
+      .cs-split-side { position: static; }
+      .cs-index { display: block; }
+      .cs-row { grid-template-columns: 1fr; }
+      .cs-row > *, .cs-row > .cs-label { grid-column: 1 / -1; }
+      .cs-row > .cs-label { grid-row: auto; padding: 0 0 4px; }
+      .cs-ledger-head { display: none; }
+      .cs-ledger-row { grid-template-columns: 1fr; gap: 20px; }
+      .cs-k { display: inline; }
+      .meta-item, .cs-stat { min-height: 0; }
+      .meta-item .meta-value, .cs-stat-text { padding-top: 16px; }
+      .cs-decision { border-radius: 16px; }
+      .cs-decision > .cs-label, .cs-decision > .cs-dq, .cs-dopts { grid-column: 1 / -1; grid-row: auto; }
+      .cs-dopts { margin-top: 28px; gap: 24px; }
+      .cs-body > .cs-section + .cs-section { padding-top: 96px; }
+      .cs-hero-fig { margin-top: 48px; border-radius: 16px; padding: 24px 12px 0; }
+      .cs-intro .cs-tldr { margin-top: 64px; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cs-hero">
+    <nav class="cs-nav">
+      <a class="cs-back" href="/">← Back</a>
+    </nav>
+    <header class="cs-header">
+      <p class="cs-eyebrow">Matillion <span class="stop">·</span> 2024 <span class="stop">·</span> Design manager</p>
+      <h1 class="cs-title">AI pipeline copilot<span class="stop">.</span></h1>
+    </header>
+  </div>
+
+  <div class="cs-header cs-intro">
+    <figure class="cs-hero-fig is-framed">
+      <img src="assets/matillion/copilot-preview.png" alt="Copilot on the pipeline canvas. A prompt has added a filter, a rank and another filter. Each component is drawn on the canvas." width="1400" height="971" />
+    </figure>
+    <section class="cs-tldr" aria-label="Summary">
+      <h2 class="cs-tldr-label">Too long, didn’t read<span class="stop">.</span></h2>
+      <p class="cs-tldr-item"><strong>Matillion’s Data Productivity Cloud lets teams build data pipelines without hand coding every step.</strong> They connect a source, transform the data and load a warehouse.</p>
+      <p class="cs-tldr-item"><strong>Leadership wanted an AI proof of concept on stage at Snowflake Summit, with two months to get there.</strong> It started as a hackathon. Engineers were already building the technology. I led the design with one senior designer and one junior designer.</p>
+      <p class="cs-tldr-item"><strong>Copilot is a prompt panel on the pipeline canvas.</strong> A person describes the change in plain language, watches each component appear and reads what was added before they run it.</p>
+      <p class="cs-tldr-item"><strong>In private preview, the average time to build a pipeline dropped 25%, against a target of 30%.</strong> New feature adoption reached 17% in the first 3 months, against a target of 20%. It was shown live at the Summit, with an upgrade inside the product.</p>
+    </section>
+  </div>
+
+  <div class="cs-meta">
+    <div class="meta-item"><p class="meta-label">My role.</p><p class="meta-value">Design manager</p></div>
+    <div class="meta-item"><p class="meta-label">Team.</p><p class="meta-value">Senior designer and junior designer<br>Product manager, product owner and engineers</p></div>
+    <div class="meta-item"><p class="meta-label">Scope.</p><p class="meta-value">Where the assistant sits<br>Trust in a generated pipeline<br>The upgrade path</p></div>
+    <div class="meta-item"><p class="meta-label">Outcome.</p><p class="meta-value">25% faster pipeline builds<br>Live demo at Snowflake Summit</p></div>
+  </div>
+
+  <div class="cs-body">
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">Context<span class="stop">.</span></h2>
+          <p class="cs-split-lead">Matillion sells data transformation to teams who would rather not hand code every pipeline.</p>
+        </div>
+        <ol class="cs-index">
+          <li class="cs-row"><p class="cs-label">Product</p><p class="cs-row-title">Data Productivity Cloud.</p><p class="cs-row-text">Connect a source, transform it and load a warehouse. Low code, so a team does not need a specialist for every step.</p></li>
+          <li class="cs-row"><p class="cs-label">Moment</p><p class="cs-row-title">Snowflake Summit, April 2024.</p><p class="cs-row-text">Two months from a hackathon to a demo on stage.</p></li>
+          <li class="cs-row"><p class="cs-label">Start</p><p class="cs-row-title">The technology was already moving.</p><p class="cs-row-text">Engineers were building the core. Design had to shape it into something a person could use.</p></li>
+        </ol>
+      </div>
+      <p class="cs-p"><strong>Copilot was the assistant that came out of the hackathon.</strong> It had to be real enough to demo. It also had to be useful enough that a private preview could follow the Summit.</p>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">Two users, two jobs<span class="stop">.</span></h2>
+        </div>
+        <ol class="cs-index">
+          <li class="cs-row"><p class="cs-label">New to the platform</p><p class="cs-row-title">The basics are hard to see.</p><ul class="cs-row-list"><li>Understand how a pipeline is built</li><li>Get unstuck without someone to ask</li><li>Follow documentation that is not always clear</li></ul></li>
+          <li class="cs-row"><p class="cs-label">Already building</p><p class="cs-row-title">Hours go into repetitive steps.</p><ul class="cs-row-list"><li>Hand off even part of the repetitive work</li><li>Get a guide through a complex transformation</li><li>Keep a person checking anything critical</li></ul></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">Goals and constraints<span class="stop">.</span></h2>
+      <div class="cs-ledger">
+        <div class="cs-ledger-head"><p>Goals</p><p>Constraints</p></div>
+        <div class="cs-ledger-row">
+          <div><p class="cs-label"><span class="cs-k">Goal / </span>Strategic</p><p class="cs-row-title">On stage with an AI assistant.</p><p class="cs-row-text">Show Snowflake Summit an assistant that builds pipelines from plain language.</p></div>
+          <div><p class="cs-label"><span class="cs-k">Constraint / </span>Time</p><p class="cs-row-title">Two months.</p><p class="cs-row-text">The core technology was already being built, so design shaped a demo rather than waiting for a blank page.</p></div>
+        </div>
+        <div class="cs-ledger-row">
+          <div><p class="cs-label"><span class="cs-k">Goal / </span>User</p><p class="cs-row-title">A faster pipeline.</p><p class="cs-row-text">Shorten the time to build one, including the time for a new user to build their first.</p></div>
+          <div><p class="cs-label"><span class="cs-k">Constraint / </span>Trust</p><p class="cs-row-title">A person stays in the loop.</p><p class="cs-row-text">People would not hand a critical transformation to something they could not check.</p></div>
+        </div>
+        <div class="cs-ledger-row">
+          <div><p class="cs-label"><span class="cs-k">Goal / </span>Business</p><p class="cs-row-title">Adoption, with a path to upgrade.</p><p class="cs-row-text">The assistant had to be used. The demo had to give someone a way to pay for it.</p></div>
+          <div><p class="cs-label"><span class="cs-k">Constraint / </span>Ambition</p><p class="cs-row-title">Targets set before anyone had used it.</p><p class="cs-row-text">Five targets were set for a private preview. All five were missed.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">What we learned<span class="stop">.</span></h2>
+          <p class="cs-label">From sales and customer success calls, then from testing concepts. There was no time for a longer study.</p>
+        </div>
+        <ol class="cs-index is-plain">
+          <li class="cs-row"><p class="cs-row-title">Take the repetitive part off.</p><p class="cs-row-text">Even automating a portion of the repetitive work would save hours each week.</p></li>
+          <li class="cs-row"><p class="cs-row-title">Guide the step where people get stuck.</p><p class="cs-row-text">They wanted help through a complex transformation, not a faster search through a list of components.</p></li>
+          <li class="cs-row"><p class="cs-row-title">Plain language, for teams who do not code.</p><p class="cs-row-text">Anything that removed the need to write code was a help.</p></li>
+          <li class="cs-row"><p class="cs-row-title">Show the reason.</p><p class="cs-row-text">In testing, people could not tell what Copilot was for. They wanted the reason behind a suggestion before they would trust it.</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">Key decisions<span class="stop">.</span></h2>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 1</p>
+        <p class="cs-dq">Where should Copilot sit<span class="stop">?</span></p>
+        <ol class="cs-dopts">
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">In the component list or in a chat beside it.</p><p class="cs-row-text">Both were prototyped. One is easy to miss. The other never shows the pipeline being built.</p></li>
+          <li class="cs-dopt"><p class="cs-pick is-chosen">Chosen</p><p class="cs-row-title">A panel on the canvas.</p><p class="cs-row-text">The prompt, the explanation and the new components are in one view. Each component appears as it is generated.</p></li>
+        </ol>
+        <p class="cs-dnote"><strong>The other two shapes hid the work.</strong> A row in a long list is easy to miss. A chat beside the picker leaves the canvas out of view, so a person cannot see what changed.</p>
+        <figure class="cs-figure">
+          <img src="assets/matillion/concept-list.png" alt="A tested concept. Build with AI sits as one row in a list of about 80 components." width="610" height="815" />
+          <figcaption>Tested. Copilot as a row called Build with AI, among about 80 components.</figcaption>
+        </figure>
+        <figure class="cs-figure">
+          <img src="assets/matillion/concept-chat.png" alt="A tested concept. A co-pilot chat opens beside the add component dialog, so the canvas stays out of view." width="1110" height="846" />
+          <figcaption>Tested. A separate chat beside the component picker. The pipeline stays off screen. Early prototype, with placeholder copy.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 2</p>
+        <p class="cs-dq">What makes a generated pipeline trustworthy<span class="stop">?</span></p>
+        <ol class="cs-dopts">
+          <li class="cs-dopt is-out"><p class="cs-pick">Considered</p><p class="cs-row-title">Hand back a finished pipeline.</p><p class="cs-row-text">Fast to look at. Impossible to check. People asked why a suggestion was made, especially on a complex step.</p></li>
+          <li class="cs-dopt"><p class="cs-pick is-chosen">Chosen</p><p class="cs-row-title">Say what changed, then ask if it was right.</p><p class="cs-row-text">Copilot names each component it added and why. A person marks whether the response was right. Nothing builds until they pick where on the canvas it should go.</p></li>
+        </ol>
+        <p class="cs-dnote"><strong>The empty state answers the other test finding.</strong> People did not know what Copilot could do, so tips sit above the first prompt.</p>
+        <figure class="cs-figure">
+          <img src="assets/matillion/copilot-tips.png" alt="The empty Copilot panel, with tips on building above the prompt." width="900" height="606" />
+          <figcaption>The first open. Tips say what Copilot is for, because testing found that people could not tell.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-decision">
+        <p class="cs-label">Decision 3</p>
+        <p class="cs-dq">How does a demo become a product<span class="stop">?</span></p>
+        <div class="cs-dopts">
+          <div class="cs-dopt"><p class="cs-row-title">The upgrade ships with the demo.</p><p class="cs-row-text">Talk to sales or upgrade now, inside the application. A short tour shows what the assistant does. The Summit demo had a commercial path on the day it was shown.</p></div>
+        </div>
+        <figure class="cs-figure">
+          <img src="assets/matillion/upgrade.png" alt="An in-product upgrade dialog. Talk to sales or upgrade now, beside a short tour of Copilot." width="884" height="412" />
+          <figcaption>The upgrade dialog from the launch. A tour of Copilot sits beside Talk to sales and Upgrade now.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side"><h2 class="cs-section-label">Friction<span class="stop">.</span> A room that did not agree.</h2></div>
+        <ol class="cs-index is-plain">
+          <li class="cs-row"><p class="cs-row-title">The kickoff.</p><ul class="cs-row-list"><li>Senior leadership, sales, product, engineering and marketing did not share one view of the bet</li><li>Each group arrived with a different idea of where AI should sit</li><li>The Summit date was not going to wait for alignment</li></ul></li>
+          <li class="cs-row"><p class="cs-row-title">Why that mattered.</p><ul class="cs-row-list"><li>A two month build dies if the room cannot say what it is for</li><li>Opinionated stakeholders jump to solutions</li><li>The business already measured adoption and pipelines created, so that was the case to make</li></ul></li>
+          <li class="cs-row"><p class="cs-row-title">What I did.</p><ul class="cs-row-list"><li>I mapped the room with the project manager, so we knew who would champion it and who still needed a reason</li><li>How might we questions kept a sketching workshop on the problem</li><li>I mentored a designer to run that session, with a warm up so people who do not draw would still take part</li></ul></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">Impact<span class="stop">.</span></h2>
+      <p class="cs-p"><strong>Every target was missed. The direction was still right.</strong> Build time, adoption, time to a first pipeline and visits to support content all moved. None of them hit the number set for a two month private preview.</p>
+      <div class="cs-stats">
+        <div class="cs-stat"><p class="cs-stat-num">25%</p><p class="cs-stat-text">Drop in the average time to build a pipeline. The target was 30%.</p></div>
+        <div class="cs-stat"><p class="cs-stat-num">17%</p><p class="cs-stat-text">New feature adoption in the first 3 months. The target was 20%.</p></div>
+        <div class="cs-stat"><p class="cs-stat-num">42%</p><p class="cs-stat-text">Of users who finished a pipeline task from a prompt. The target was 66%.</p></div>
+        <div class="cs-stat"><p class="cs-stat-num">17%</p><p class="cs-stat-text">Faster time for a new user to build their first pipeline. The target was 20%.</p></div>
+      </div>
+      <blockquote class="cs-quote">
+        <p>“Having a human in the loop lets me ensure accuracy and keep an eye on things, especially when it comes to critical data transformations.”</p>
+        <cite>From a sales and customer success call. The deck does not record the person’s role.</cite>
+      </blockquote>
+      <p class="cs-p"><strong>People were trying it, not finishing with it.</strong> 42% of users completed a pipeline task from a prompt, against a target of 66%. The deck’s own reading is that people used Copilot to experiment rather than to run a finished pipeline.</p>
+      <p class="cs-p"><strong>Visits to support content about building pipelines fell 15%, against a target of 20%.</strong> Some of the harder cases still needed help. The assistant was shown live on stage at Snowflake Summit. As of the October 2024 review it was still in private preview.</p>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-side">
+          <h2 class="cs-section-label">Limitations and lessons<span class="stop">.</span></h2>
+        </div>
+        <ol class="cs-index">
+          <li class="cs-row"><p class="cs-label">It moved</p><p class="cs-row-title">All five measures improved.</p><p class="cs-row-text">All five also landed short of a target set before anyone had used the preview. Slightly looser goals would have left room to mark progress on the way.</p></li>
+          <li class="cs-row"><p class="cs-label">The miss that matters</p><p class="cs-row-title">Finishing was not how people used it.</p><p class="cs-row-text">A completion rate scores a tool people were using to try things. That was the useful finding. It was also the one furthest from its target.</p></li>
+          <li class="cs-row"><p class="cs-label">Still a preview</p><p class="cs-row-title">No general release on this page.</p><p class="cs-row-text">In October 2024 Copilot was in private preview. I do not have a later public number, so I do not claim one.</p></li>
+          <li class="cs-row"><p class="cs-label">With more time</p><p class="cs-row-title">One AI experience, not one Summit feature.</p><p class="cs-row-text">The next step named in the work was to step back and decide how AI should behave across the whole platform.</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2 class="cs-section-label">The preview, up close<span class="stop">.</span></h2>
+      <p class="cs-lead">The screen from the private preview. The prompt is sample data from the case study, about a video game publisher, not a customer pipeline. The project name is removed.</p>
+
+      <div class="cs-explore">
+        <div class="cs-shot"><div class="cs-shot-frame"><img src="assets/matillion/copilot-preview.png" alt="Copilot on the pipeline canvas after a prompt, with the explanation, the new components and a feedback form." width="1400" height="971" /></div></div>
+        <div class="cs-explore-side">
+          <h4>Copilot sits on the pipeline canvas. A person asks for a change, reads what was added and sees each component appear before they run it.</h4>
+          <div class="cs-explore-block">
+            <p class="cs-label">Key decisions</p>
+            <ol>
+              <li><strong>Name every component in the reply.</strong> Each one comes with the reason it was added.</li>
+              <li><strong>Draw the pipeline while they watch.</strong> The canvas updates in the same view, so the result is not a black box.</li>
+              <li><strong>Ask if the response was right.</strong> A thumb and a short form sit on the reply. That was how the preview would keep learning.</li>
+              <li><strong>Wait until they pick a place.</strong> The next prompt does nothing until a component on the canvas is selected.</li>
+            </ol>
+          </div>
+          <div class="cs-explore-block">
+            <p class="cs-label">Why</p>
+            <p>Testing asked for the reason behind a suggestion. It also asked for a person to stay in control of critical data. The panel does both in one view.</p>
+          </div>
+          <div class="cs-explore-block">
+            <p class="cs-label">Explore the page</p>
+            <ol class="cs-areas">
+              <li data-k="Reply" data-box="7.63,8.69,35.11,28.05" data-img="assets/matillion/crop-reply.png" data-alt="The prompt and Copilot’s reply, listing each component it added and why.">
+                <button type="button"><span class="cs-n">1</span><span class="cs-area-title">The reply names every component.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The prompt sits above a list of what Copilot added and why.</p><p><strong>A person can check the transformation before they trust it.</strong> The reason is in the reply, not buried in a log.</p></div>
+              </li>
+              <li data-k="Canvas" data-box="45.80,32.34,52.67,20.90" data-img="assets/matillion/crop-canvas.png" data-alt="The canvas, with a start, a read and three components generated from the prompt.">
+                <button type="button"><span class="cs-n">2</span><span class="cs-area-title">The pipeline appears on the canvas.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>A start, a read and three components, drawn as they are generated.</p><p>The person watches the pipeline change instead of being handed a result they cannot see into.</p></div>
+              </li>
+              <li data-k="Feedback" data-box="7.63,40.04,35.11,23.10" data-img="assets/matillion/crop-feedback.png" data-alt="A feedback form asking whether the response was correct and easy to understand.">
+                <button type="button"><span class="cs-n">3</span><span class="cs-area-title">Was this response right?</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>Thumbs, then a form for whether it was correct and easy to understand.</p><p>The preview used that feedback to keep learning what a good pipeline looks like.</p></div>
+              </li>
+              <li data-k="Prompt" data-box="5.34,72.39,38.93,25.96" data-img="assets/matillion/crop-prompt.png" data-alt="The next prompt, blocked until a component on the canvas is selected.">
+                <button type="button"><span class="cs-n">4</span><span class="cs-area-title">Nothing builds until you choose where.</span><span class="cs-area-go">&rarr;</span></button>
+                <div class="cs-area-body"><p>The note says no component is selected. Copilot waits.</p><p><strong>The person picks the place on the canvas.</strong> Generation does not run ahead of them.</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <p class="cs-next">&rarr; Full story in an interview</p>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <p class="footer-name">Adam Males<span class="stop">.</span></p>
+    <ul class="footer-links">
+      <li><a class="arrow-link" href="resume.html"><span class="arrow-link-label">Resume</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="mailto:adammales@me.com"><span class="arrow-link-label">Email</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+      <li><a class="arrow-link" href="https://www.linkedin.com/in/adam-males" target="_blank" rel="noopener"><span class="arrow-link-label">LinkedIn</span><svg class="arrow-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></li>
+    </ul>
+  </footer>
+
+  <dialog class="cs-zoom" aria-labelledby="cs-zoom-title">
+    <div class="cs-zoom-img"><img alt="" /></div>
+    <div class="cs-zoom-body">
+      <p class="cs-label cs-zoom-k"></p>
+      <p class="cs-zoom-title" id="cs-zoom-title"></p>
+      <div class="cs-zoom-copy"></div>
+    </div>
+    <div class="cs-zoom-bar">
+      <button type="button" data-prev>&larr; Previous</button>
+      <span class="cs-zoom-count"></span>
+      <span><button type="button" data-next>Next &rarr;</button> <button type="button" data-close>Close</button></span>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      // A zoomed area is never shown more than twice its size on the page, or past the crop's own pixels.
+      var MAX_ZOOM = 2, CROP_DENSITY = 2;
+      var dlg = document.querySelector('dialog.cs-zoom'), img = dlg.querySelector('.cs-zoom-img img');
+      var group = null, cur = 0;
+
+      function fit() {
+        var area = group.areas[cur], pad = window.innerWidth < 900 ? 32 : 80;
+        var onPage = group.frame.clientWidth * area.box[2] / 100;
+        var w = Math.min(onPage * MAX_ZOOM, img.naturalWidth / CROP_DENSITY || onPage * MAX_ZOOM, window.innerWidth - 48 - pad);
+        img.style.width = Math.round(w) + 'px';
+        dlg.style.width = Math.min(Math.max(w + pad, 560), window.innerWidth - 48) + 'px';
+      }
+      function show(g, i) {
+        group = g; cur = (i + g.areas.length) % g.areas.length;
+        var a = g.areas[cur];
+        img.onload = fit; img.src = a.img; img.alt = a.alt;
+        if (img.complete) fit();
+        dlg.querySelector('.cs-zoom-k').textContent = (cur + 1) + ' · ' + a.k;
+        dlg.querySelector('.cs-zoom-title').textContent = a.title;
+        dlg.querySelector('.cs-zoom-copy').innerHTML = a.body;
+        dlg.querySelector('.cs-zoom-count').textContent = (cur + 1) + ' of ' + g.areas.length;
+        if (!dlg.open) dlg.showModal();
+      }
+      dlg.querySelector('[data-prev]').onclick = function () { show(group, cur - 1); };
+      dlg.querySelector('[data-next]').onclick = function () { show(group, cur + 1); };
+      dlg.querySelector('[data-close]').onclick = function () { dlg.close(); };
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') show(group, cur + 1);
+        if (e.key === 'ArrowLeft') show(group, cur - 1);
+      });
+
+      document.querySelectorAll('.cs-explore').forEach(function (el) {
+        var g = { frame: el.querySelector('.cs-shot-frame'), areas: [] };
+        el.querySelectorAll('.cs-areas > li').forEach(function (li, i) {
+          var a = {
+            k: li.dataset.k, img: li.dataset.img, alt: li.dataset.alt,
+            box: li.dataset.box.split(',').map(Number),
+            title: li.querySelector('.cs-area-title').textContent,
+            body: li.querySelector('.cs-area-body').innerHTML
+          };
+          g.areas.push(a);
+          var hs = document.createElement('button');
+          hs.type = 'button'; hs.className = 'cs-hs' + (li.dataset.pin === 'end' ? ' is-pin-end' : '');
+          hs.setAttribute('aria-label', (i + 1) + '. ' + a.title);
+          hs.style.cssText = 'left:' + a.box[0] + '%;top:' + a.box[1] + '%;width:' + a.box[2] + '%;height:' + a.box[3] + '%';
+          hs.innerHTML = '<span class="cs-n" aria-hidden="true">' + (i + 1) + '</span>';
+          hs.onclick = function () { show(g, i); };
+          g.frame.appendChild(hs);
+          var btn = li.querySelector('button');
+          btn.onclick = function () { show(g, i); };
+          ['mouseenter', 'focus'].forEach(function (ev) { btn.addEventListener(ev, function () { hs.classList.add('is-on'); }); });
+          ['mouseleave', 'blur'].forEach(function (ev) { btn.addEventListener(ev, function () { hs.classList.remove('is-on'); }); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
